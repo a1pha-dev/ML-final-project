@@ -1,6 +1,6 @@
 AGENTS.md
 /data
 /.venv
-/latex/.latex-aux
+.latex-aux/
 *.synctex.gz
 .DS_Store
