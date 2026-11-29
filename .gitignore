@@ -1,0 +1,6 @@
+AGENTS.md
+/data
+/.venv
+/latex/.latex-aux
+*.synctex.gz
+.DS_Store
