@@ -1,0 +1,100 @@
+{
+  "periods": {
+    "2024": {
+      "train_years": [
+        2021,
+        2023
+      ],
+      "evaluation_year": 2024,
+      "train_n": 311349,
+      "logistic_train_n": 100000,
+      "evaluation_n": 100927,
+      "positive_n": 25069,
+      "features": 222,
+      "catboost_parameters": {
+        "iterations": 350,
+        "depth": 7,
+        "learning_rate": 0.11135821455165337,
+        "l2_leaf_reg": 15.34859123866561,
+        "bagging_temperature": 0.02283890828585816
+      },
+      "calibration": [
+        0.03390050558129509,
+        1.0053061297381918
+      ],
+      "input_sha256": {
+        "dft-road-casualty-statistics-collision-last-5-years.csv": "8ce3f1290ea4830c041ddd737b543fb06b8667215208a101b4432005386072ec",
+        "dft-road-casualty-statistics-vehicle-last-5-years.csv": "87aec092e4d57f5bd228eb6015cb1860182839b3f37ad3e4817058fc86eb19cc",
+        "road-history-2018-2023.csv.gz": "3058e3f633c989df610217757097531dae2bf5499ca7465798caf5b7c5a15e51"
+      },
+      "metrics": {
+        "p_catboost": {
+          "Brier": 0.164871991268159,
+          "AP": 0.4600718032756539,
+          "mean_probability": 0.2457706000517541,
+          "stage3_Brier": 0.1647770195509495,
+          "Brier_difference": 9.49717172094855e-05
+        },
+        "p_logit": {
+          "Brier": 0.17247168461939116,
+          "AP": 0.4250872601869977,
+          "mean_probability": 0.2700877417822044,
+          "stage3_Brier": 0.1774772791243713,
+          "Brier_difference": -0.005005594504980143
+        }
+      },
+      "stage3_validation": {
+        "evaluation_n": 100927,
+        "positive_n": 25069
+      }
+    },
+    "2025": {
+      "train_years": [
+        2021,
+        2024
+      ],
+      "evaluation_year": 2025,
+      "train_n": 412276,
+      "logistic_train_n": 100000,
+      "evaluation_n": 101525,
+      "positive_n": 26644,
+      "features": 222,
+      "catboost_parameters": {
+        "iterations": 350,
+        "depth": 7,
+        "learning_rate": 0.11135821455165337,
+        "l2_leaf_reg": 15.34859123866561,
+        "bagging_temperature": 0.02283890828585816
+      },
+      "calibration": [
+        0.03390050558129509,
+        1.0053061297381918
+      ],
+      "input_sha256": {
+        "dft-road-casualty-statistics-collision-last-5-years.csv": "8ce3f1290ea4830c041ddd737b543fb06b8667215208a101b4432005386072ec",
+        "dft-road-casualty-statistics-vehicle-last-5-years.csv": "87aec092e4d57f5bd228eb6015cb1860182839b3f37ad3e4817058fc86eb19cc",
+        "road-history-2018-2023.csv.gz": "3058e3f633c989df610217757097531dae2bf5499ca7465798caf5b7c5a15e51"
+      },
+      "metrics": {
+        "p_catboost": {
+          "Brier": 0.1720300041744296,
+          "AP": 0.468934288844974,
+          "mean_probability": 0.25613280271122985
+        },
+        "p_logit": {
+          "Brier": 0.17699470045207114,
+          "AP": 0.4403184850952293,
+          "mean_probability": 0.2508274402100023
+        }
+      }
+    }
+  },
+  "versions": {
+    "catboost": "1.2.8",
+    "lime": "0.2.0.1",
+    "pandas": "2.3.3",
+    "numpy": "2.3.3",
+    "scikit-learn": "1.8.0",
+    "scipy": "1.17.1"
+  }
+}

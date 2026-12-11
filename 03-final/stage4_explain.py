@@ -28,21 +28,90 @@ _LABELS = {
     "road_surface_conditions": "Состояние покрытия", "prior_district": "Частота тяжёлых ДТП в районе",
     "prior_route": "Частота тяжёлых ДТП на маршруте",
     "prior_grid_5km": "Частота тяжёлых ДТП в ячейке карты",
+    "district": "Район ДТП (ONS)", "police_area_map": "Территория полиции по архивной карте",
+    "north_km": "Северная координата, км", "east_km": "Восточная координата, км",
+    "first_road_class": "Класс первой дороги", "second_road_class": "Класс второй дороги",
+    "second_road_number": "Номер второй дороги", "route": "Маршрут",
+    "junction_geometry": "Геометрия перекрёстка", "junction_detail": "Тип перекрёстка",
+    "junction_control": "Регулирование перекрёстка", "trunk": "Магистральная сеть",
+    "local_authority_highway": "Дорожная администрация", "lsoa_of_accident_location": "Район переписи (LSOA)",
+    "grid_1km": "Ячейка карты 1 км", "grid_5km": "Ячейка карты 5 км",
+    "count_30d": "Число ДТП за 30 дней в архиве", "count_365d": "Число ДТП за год в архиве",
+    "days_since_archive_event": "Дни с предыдущего архивного ДТП",
+    "knn_dist_16": "Среднее расстояние до 16 соседних ДТП", "knn_dist_64": "Среднее расстояние до 64 соседних ДТП",
+    "knn_rate_16": "Доля тяжёлых среди 16 соседних ДТП", "knn_rate_64": "Доля тяжёлых среди 64 соседних ДТП",
+    "sin_hour": "Час суток (синус)", "cos_hour": "Час суток (косинус)",
+    "sin_month": "Месяц (синус)", "cos_month": "Месяц (косинус)",
+    "minute_sin": "Время с учётом минут (синус)", "minute_cos": "Время с учётом минут (косинус)",
+    "week_sin": "Время внутри недели (синус)", "week_cos": "Время внутри недели (косинус)",
+    "reported_obstacle": "Препятствие на дороге", "physical_crossing_map": "Переход по архивной карте",
+    "reported_site_condition": "Особые условия на месте", "reported_crossing_control": "Регулирование перехода",
+    "type_horse": "Верховая лошадь", "type_agricultural": "Сельхозтехника",
+    "type_other_reported": "Другой тип ТС", "type_tram": "Трамвай",
 }
+
+# DfT Road Safety Open Dataset Data Guide 2025, лист 2024_code_list.
+# Nearside/offside в этой выгрузке с левосторонним движением — слева/справа.
+_CODES = {
+    "first_point_of_impact": {0: "удара не было", 1: "в переднюю часть ТС", 2: "в заднюю часть ТС",
+                              3: "в правый бок ТС", 4: "в левый бок ТС"},
+    "vehicle_manoeuvre": {1: "задний ход", 2: "на стоянке", 3: "ожидание движения прямо",
+                          4: "замедление или остановка", 5: "начало движения", 6: "разворот",
+                          7: "левый поворот", 8: "ожидание левого поворота", 9: "правый поворот",
+                          10: "ожидание правого поворота", 11: "перестроение влево", 12: "перестроение вправо",
+                          13: "обгон справа", 14: "объезд стоящего ТС справа", 15: "обгон слева", 19: "прямо"},
+    "vehicle_location_restricted_lane": {0: "основная проезжая часть", 1: "трамвайные пути",
+                                         2: "автобусная полоса", 4: "велополоса на дороге",
+                                         5: "велодорожка или совмещённая дорожка", 6: "карман или обочина", 9: "тротуар"},
+    "vehicle_leaving_carriageway": {0: "без съезда", 1: "налево", 2: "налево с отскоком",
+                                    3: "прямо на перекрёстке", 4: "на разделительную полосу справа",
+                                    5: "на разделительную полосу с отскоком", 6: "через разделительную полосу",
+                                    7: "направо", 8: "направо с отскоком"},
+    "skidding_and_overturning": {0: "отсутствуют", 1: "занос", 2: "занос и опрокидывание",
+                                 3: "складывание автопоезда", 4: "складывание и опрокидывание", 5: "опрокидывание"},
+    "junction_location": {0: "дальше 20 м от перекрёстка", 1: "на подходе к перекрёстку",
+                          2: "на выходе с перекрёстка", 3: "выезд с кольца", 4: "въезд на кольцо",
+                          5: "съезд с главной дороги", 6: "въезд на главную дорогу",
+                          7: "въезд с примыкающей полосы", 8: "внутри перекрёстка"},
+    "hit_object_off_carriageway": {0: "без удара", 1: "знак или светофор", 2: "фонарный столб",
+                                   3: "столб связи или электросети", 4: "дерево", 5: "остановка",
+                                   6: "центральное ограждение", 7: "боковое ограждение", 8: "погружение в воду",
+                                   9: "канава", 10: "другой стационарный объект", 11: "стена или забор"},
+    "hit_object_in_carriageway": {0: "без удара", 1: "место предыдущего ДТП", 2: "дорожные работы",
+                                  4: "припаркованное ТС", 5: "пролёт моста", 6: "боковая часть моста",
+                                  7: "столбик или островок безопасности", 8: "открытая дверь ТС",
+                                  9: "центральный островок кольца", 10: "бордюр", 11: "другой объект", 12: "животное"},
+    "towing_and_articulation": {0: "без прицепа", 1: "сочленённое ТС", 2: "несколько прицепов",
+                                3: "жилой прицеп", 4: "один прицеп", 5: "прочая буксировка"},
+    "vehicle_left_hand_drive": {1: "правый руль", 2: "левый руль"},
+    "escooter_flag": {0: "другое ТС", 1: "электросамокат"},
+}
+_DIRECTIONS = {0: "на стоянке", 1: "север", 2: "северо-восток", 3: "восток", 4: "юго-восток",
+               5: "юг", 6: "юго-запад", 7: "запад", 8: "северо-запад"}
+_CODES.update(vehicle_direction_from=_DIRECTIONS, vehicle_direction_to=_DIRECTIONS)
+_VEHICLES = {"bicycle": "велосипеда", "motorbike": "мотоцикла", "car": "машины", "taxi": "такси", "bus": "автобуса",
+             "van": "фургона", "lorry": "грузовика", "personal_mobility": "средства индивидуальной мобильности"}
 
 
 def _feature_label(name):
     if "=" in name:
         field, value = name.split("=", 1)
+        if value == "other":
+            value = "вне обучающего словаря"
+        elif field in _CODES:
+            key = int(value.removesuffix(".0")) if value.removesuffix(".0").isdigit() else value
+            value = _CODES[field].get(key, value)
+            if field == "first_point_of_impact" and key in (1, 2, 3, 4):
+                return f"Первый удар {value}"
         if field in _LABELS:
             return f"{_LABELS[field]} · {value}"
     if name.startswith("speed_if_"):
         vehicle = name.removeprefix("speed_if_")
-        return f"Лимит скорости · {_LABELS.get(vehicle, vehicle).lower()}"
+        return f"Лимит при участии {_VEHICLES.get(vehicle, vehicle)}, миль/ч"
     if "/" in name:
         vehicle, action = name.split("/", 1)
         actions = {"turn": "поворот", "ahead": "прямо", "stationary": "остановка",
-                   "passing": "обгон или объезд"}
+                   "passing": "обгон, объезд или перестроение"}
         if vehicle in _LABELS and action in actions:
             return f"{_LABELS[vehicle]} · {actions[action]}"
     return _LABELS.get(name, name)
@@ -54,6 +123,23 @@ def _shown(value):
     if isinstance(value, (np.floating, float)):
         return f"{value:.4g}"
     return str(value)
+
+
+def _condition_label(field, rule):
+    if not rule.startswith("= "):
+        return rule
+    value = rule[2:].removesuffix(".0")
+    if value == "?":
+        return "нет сведений"
+    if "=" in field or "/" in field or field in _VEHICLES or field.startswith("type_"):
+        return {"1": "отмечено", "0": "не отмечено"}.get(value, rule)
+    if field == "police_area_map":
+        return {"1": "= Metropolitan Police", "14": "= Южный Йоркшир"}.get(value, rule)
+    return rule
+
+
+def _decimal(value, digits=2):
+    return f"{value:.{digits}f}".replace(".", ",").replace("-", "−")
 
 
 def _example_positions(y, scores):
@@ -125,7 +211,7 @@ def _condition_matrix(background, event):
             else:
                 rule = f"({bounds[which - 1]:.4g}, {bounds[which]:.4g}]"
         indicator[:, j] = same
-        conditions.append(rule)
+        conditions.append(_condition_label(field, rule))
     return indicator, conditions
 
 
@@ -281,10 +367,12 @@ def plot_cases(results, n=5):
             ax.legend(fontsize=8)
         terms = detail.dropna(subset=["lime_weight"])
         top = terms.loc[terms.lime_weight.abs().nlargest(n).index].iloc[::-1]
-        lime_ax.barh(top.feature.map(_feature_label) + " " + top.lime_condition, 100 * top.lime_weight,
+        labels = [_feature_label(r.feature) + " " + _condition_label(r.feature, r.lime_condition)
+                  for r in top.itertuples()]
+        lime_ax.barh(labels, 100 * top.lime_weight,
                      color=np.where(top.lime_weight > 0, "#08675e", "#bd714a"))
         explained = results["fidelity"].set_index("case_id").loc[case.case_id]
-        lime_ax.set(title=f"LIME для CatBoost · прогноз в точке {explained.lime_at_case:.1%}\n"
+        lime_ax.set(title=f"LIME · выход линейного приближения {_decimal(explained.lime_at_case, 4)}\n"
                     f"Локальный проверочный R² = {explained.r2_holdout:.2f}", xlabel="Вес условия, п. п.")
         for a in (ax, lime_ax):
             a.axvline(0, color="0.35", lw=.7)
@@ -296,6 +384,18 @@ def summarize(results):
     top = ", ".join(ranking.feature.head(3).map(_feature_label))
     lines = [f"На случайной выборке из {int(ranking.n.iloc[0])} ДТП 2024 года наибольшие "
              f"средние абсолютные вклады в прогноз CatBoost дали {top}."]
+    fidelity = results["fidelity"]
+    worst = fidelity.loc[fidelity.abs_error.idxmax()]
+    large = fidelity.abs_error > 0.10
+    lines.append(
+        f"В {large.sum()} из {len(fidelity)} разобранных ДТП выход линейного приближения LIME отличается "
+        f"от вероятности CatBoost больше чем на 10 п. п. Наибольшее расхождение — "
+        f"{_decimal(100 * worst.abs_error)} п. п. для случая «{worst.example}» "
+        f"({worst.case_id}). CatBoost дал {_decimal(100 * worst.p_catboost)}%, "
+        f"LIME — {_decimal(100 * worst.lime_at_case)}%. "
+        + ("Для таких отдельных прогнозов количественные вклады лучше читать по точному разложению SHAP."
+           if large.any() else "На выбранных случаях приближение уловило уровень риска с указанной точностью.")
+    )
     for case in results["cases"].itertuples():
         effects = results["local"].query("case_id == @case.case_id").set_index("feature")
         diagnostics = results["fidelity"].set_index("case_id").loc[case.case_id]
@@ -317,10 +417,14 @@ def summarize(results):
             f"({effects.at[shap_name, 'shap_logodds']:+.2f}), у логита — "
             f"«{_feature_label(logit_name)}» при значении {_shown(effects.at[logit_name, 'value'])} "
             f"({effects.at[logit_name, 'logit_contribution']:+.2f}). {comparison} В локальной "
-            f"модели LIME наибольший вес у условия «{_feature_label(lime_name)} {effects.at[lime_name, 'lime_condition']}» "
+            f"модели LIME наибольший вес у условия «{_feature_label(lime_name)} "
+            f"{_condition_label(lime_name, effects.at[lime_name, 'lime_condition'])}» "
             f"({100 * effects.at[lime_name, 'lime_weight']:+.1f} п. п.). Ошибка приближения "
-            f"в точке {100 * diagnostics.abs_error:.1f} п. п., проверочный R² {diagnostics.r2_holdout:.2f}."
+            f"в точке {_decimal(100 * diagnostics.abs_error)} п. п., проверочный R² {_decimal(diagnostics.r2_holdout)}."
         )
+        if not 0 <= diagnostics.lime_at_case <= 1:
+            lines[-1] += (f" Линейное приближение дало {_decimal(diagnostics.lime_at_case, 4)}. "
+                          "При расчёте ошибки сохраняем исходное значение, включая выход за интервал [0, 1].")
         if diagnostics.r2_holdout <= 0:
             lines[-1] += (" Для этих соседей постоянный прогноз по их среднему воспроизводит "
                           "ответы CatBoost как минимум так же хорошо. Веса LIME здесь ненадёжны.")

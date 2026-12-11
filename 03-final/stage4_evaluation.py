@@ -89,6 +89,17 @@ def _shift(slices, annual):
     return pd.DataFrame(rows, columns=columns)
 
 
+def _paired_brier(part):
+    """Парный бутстрэп по календарным дням, с числом ДТП дня в качестве веса."""
+    loss_difference = (part.p_catboost - part.y) ** 2 - (part.p_logit - part.y) ** 2
+    days = loss_difference.groupby(part.date.dt.normalize()).agg(["sum", "count"])
+    ix = np.random.default_rng(42).integers(len(days), size=(2000, len(days)))
+    draws = days["sum"].to_numpy()[ix].sum(axis=1) / days["count"].to_numpy()[ix].sum(axis=1)
+    lower, upper = np.quantile(draws, [0.025, 0.975])
+    return {"days": len(days), "n": len(part), "brier_difference": loss_difference.mean(),
+            "ci_low": lower, "ci_high": upper}
+
+
 def evaluate(predictions):
     """Одна строка на ДТП. Метрики и доли — в диапазоне 0–1, delta_pp — в п. п.
 
@@ -97,9 +108,10 @@ def evaluate(predictions):
     крупных ошибок заданы заранее и одинаковы для всех периодов.
     """
     frame = _prepare(predictions)
-    annual, slices, monthly, calibration, errors = [], [], [], [], []
+    annual, slices, monthly, calibration, errors, paired = [], [], [], [], [], []
     for year, part in frame.groupby("year", sort=True):
         annual.extend(dict(year=year, **score) for score in _scores(part))
+        paired.append(dict(year=year, **_paired_brier(part)))
         for month, month_frame in part.groupby("month", sort=True):
             monthly.extend(dict(year=year, month=month, **score) for score in _scores(month_frame))
         for dim in DIMENSIONS:
@@ -131,7 +143,7 @@ def evaluate(predictions):
     return {
         "annual": annual, "slices": slices, "monthly": pd.DataFrame(monthly),
         "calibration": pd.DataFrame(calibration), "shift": _shift(slices, annual),
-        "errors": pd.concat(errors, ignore_index=True),
+        "errors": pd.concat(errors, ignore_index=True), "paired_brier": pd.DataFrame(paired),
     }
 
 

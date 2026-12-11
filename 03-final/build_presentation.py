@@ -148,7 +148,7 @@ def comparison(archive):
     models = [("Константа", "Постоянная вероятность"), ("Логит EDA", "Логит по времени и дороге"),
               ("Логит L2, все", "Логит L2, все признаки"), ("Случайный лес, все", "Случайный лес"),
               ("CatBoost, все поля", "CatBoost до настройки"), (frozen["winner"], "CatBoost с калибровкой")]
-    fig = page(4, "CatBoost дал наименьший Brier", "Модели сравнивали на одних и тех же ДТП внутри каждого периода",
+    fig = page(4, "CatBoost дал наименьший Brier", "Результаты этапа выбора модели. Внутри каждого периода набор ДТП одинаков",
                "Отчёт по выбору модели, таблица «Сравнение моделей на одинаковых ДТП». AP выше при лучшем ранжировании.")
     values = []
     for key, label in models:
@@ -160,13 +160,28 @@ def comparison(archive):
     return fig
 
 
+def feature_name(row):
+    # DfT STATS20 (2024), section 2.16: first point of impact, code 2 = back.
+    labels = {
+        "first_point_of_impact=2.0": "Первый удар в заднюю часть ТС",
+        "district": "Административный район",
+        "police_area_map": "Территория полиции по карте",
+        "speed_if_motorbike": "Лимит скорости при участии мотоцикла",
+        "motorbike/ahead": "Мотоцикл двигался прямо",
+    }
+    return labels.get(row["feature"], (row.get("label") or row["feature"]).replace(" · ", ", "))
+
+
 def fields(archive, global_shap):
     if global_shap:
         top = sorted(global_shap, key=lambda x: float(x["mean_abs_shap"]), reverse=True)[:5]
-        pairs = [(r.get("label") or r["feature"], float(r["mean_abs_shap"])) for r in top]
-        title, sub = "Какие признаки двигают прогноз CatBoost", "Пять крупнейших средних абсолютных SHAP-вкладов на выборке ДТП 2024 года"
-        unit, source = "Средний |SHAP|, логарифм шансов", "Финальный ноутбук, глобальные SHAP-вклады откалиброванной модели."
-        comment = "Большая величина означает заметный вклад в прогноз в среднем по ДТП. Знак и размер вклада у конкретного ДТП могут отличаться."
+        pairs = [(feature_name(r), float(r["mean_abs_shap"])) for r in top]
+        title = "Какие признаки влияют на прогноз CatBoost"
+        size = f"{int(top[0]['n']):,}".replace(",", " ") if "n" in top[0] else None
+        sample = f"случайной выборке из {size} ДТП" if size else "выборке ДТП"
+        sub = f"Пять наибольших средних абсолютных SHAP-вкладов на {sample} 2024 года"
+        unit, source = "Средний |SHAP|, логарифм шансов", "Финальный ноутбук, глобальные SHAP-вклады CatBoost. Код места удара расшифрован по DfT STATS20, раздел 2.16."
+        comment = "Величина показывает, насколько в среднем меняется оценка в логарифмах шансов. Знак вклада зависит от конкретного ДТП."
     else:
         labels = {"vehicle.vehicle_type": "Тип транспорта", "vehicle.first_point_of_impact": "Место первого удара",
                   "collision.coordinates": "Координаты", "collision.speed_limit": "Ограничение скорости"}
@@ -179,7 +194,7 @@ def fields(archive, global_shap):
     for i, (name, value) in enumerate(pairs):
         y = .675-i*.095
         label = name.replace("_", " ")
-        put(fig, .058, y, body(label, 36), 17 if len(label)>33 else 19)
+        put(fig, .058, y, body(label, 36), 17 if len(label)>32 else 19)
         width = .183*value/max(v for _, v in pairs)
         fig.add_artist(Line2D([.432, .432+width], [y-.018]*2, transform=fig.transFigure, color=TEAL, linewidth=11, solid_capstyle="butt"))
         put(fig, .693, y, number(value, 4), 18, align="right", color=TEAL)
@@ -217,16 +232,17 @@ def examples(cases, local, fidelity, observed):
                 put(fig, x+.403, .284-.07*i, signed, 18, color=TEAL, align="right")
         put(fig, .06, .13, "Знак вклада показывает направление изменения логарифма шансов тяжёлого исхода.", 16, color=MUTED)
         return fig
-    fig = page(6, "Две ошибки на ДТП 2024 года", "Сопоставляем прогнозы и наиболее сильные локальные вклады на тех же записях",
-               "Финальный ноутбук. SHAP и вклады логита даны в логарифмах шансов. LIME приближает вероятность в окрестности записи.")
+    fig = page(6, "Как модели ошиблись на двух ДТП 2024 года", "Сопоставляем прогнозы и сильнейшие по модулю вклады для двух крайних ошибок CatBoost",
+               "Финальный ноутбук. Вклады SHAP и логита даны в логарифмах шансов, веса LIME в процентных пунктах. R² измерен на контрольных соседях.")
     selected = [next(x for x in cases if "Тяжёлое ДТП с низким" in x["example"]),
                 next(x for x in cases if "Лёгкое ДТП с высоким" in x["example"])]
     for x, case in zip((.058, .52), selected):
         selected_rows = [r for r in local if r["case_id"] == case["case_id"]]
         fit = next(r for r in fidelity if r["case_id"] == case["case_id"])
-        put(fig, x, .677, "Тяжёлый исход" if case == selected[0] else "Лёгкий исход", 24, weight="bold", color=TEAL)
-        put(fig, x, .59, "CatBoost " + percent(case["p_catboost"]) + "     Логит " + percent(case["p_logit"]), 20)
-        put(fig, x, .514, "ДТП " + str(case["case_id"]), 16, color=MUTED)
+        put(fig, x, .7, "Тяжёлый исход" if case == selected[0] else "Лёгкий исход", 24, weight="bold", color=TEAL)
+        put(fig, x, .625, "CatBoost " + number(100*float(case["p_catboost"]), 2) + " %     Логит L2 " +
+            number(100*float(case["p_logit"]), 2) + " %", 20)
+        put(fig, x, .555, "ДТП " + str(case["case_id"]), 16, color=MUTED)
         rows = [("SHAP", "shap_logodds", "feature"), ("Логит", "logit_contribution", "feature"),
                 ("LIME", "lime_weight", "lime_condition")]
         for j, (label, key, key_name) in enumerate(rows):
@@ -235,34 +251,44 @@ def examples(cases, local, fidelity, observed):
                 most = max(ranked, key=lambda r: abs(float(r[key])))
                 value = float(most[key])
                 direction = "+" if value >= 0 else "−"
-                feature = (most.get("label") or most["feature"]).replace("_", " ")
+                feature = feature_name(most).replace("_", " ")
                 if key == "lime_weight":
-                    feature += " " + most[key_name]
+                    term = most[key_name]
+                    if most["feature"].startswith("generic_make_model=") and term in ("= 0", "= 0.0"):
+                        feature = "Марка " + most["feature"].split("=", 1)[1] + " отсутствует"
+                    else:
+                        feature += " " + term
                     weight = number(100 * abs(value), 1) + " п. п."
                 else:
+                    if most["feature"] == "speed_if_motorbike" and most.get("value"):
+                        feature = "Мотоцикл, лимит " + number(most["value"], 0) + " миль/ч"
                     weight = number(abs(value), 2)
-                put(fig, x, .431-.09*j, body(f"{label}  {direction}{weight}   {feature}", 46), 15)
-        put(fig, x, .135, f"R² LIME на новых соседях  {number(fit['r2_holdout'], 2)}", 15, color=MUTED)
+                put(fig, x, .469-.085*j, body(f"{label}  {direction}{weight}   {feature}", 46), 16)
+        rule(fig, x, x+.405, .231)
+        if "lime_at_case" in fit:
+            put(fig, x, .208, "LIME в точке " + percent(fit["lime_at_case"]) +
+                ", ошибка " + number(100*float(fit["abs_error"]), 1) + " п. п.", 16, weight="bold")
+        put(fig, x, .138, f"Проверочный R² для LIME  {number(fit['r2_holdout'], 2)}", 15, color=MUTED)
     return fig
 
 
-def groups(archive, slices, observed):
+def groups(archive, slices, observed, feature_shift):
     have_test = any(int(r["year"]) == 2025 and r["model"] == "CatBoost" for r in slices)
     source = "Финальный ноутбук, метрики CatBoost по освещению за 2024 и 2025 годы." if have_test else "STATS19, 2024. Отчёт по выбору модели и воспроизведённые срезы базового логита."
     fig = page(7, "Где ошибка вероятности выше", "ДТП сравниваются внутри одного года. На Brier влияет и частота тяжёлых исходов в группе",
                source)
     both = [r for r in slices if r["model"] == "CatBoost" and r["dimension"] == "Освещение"]
     if any(int(r["year"]) == 2025 for r in both):
-        names = {r["group"] for r in both if int(r["year"]) == 2025}
-        selected = sorted(names, key=lambda name: -sum(int(r["n"]) for r in both if r["group"] == name))[:3]
         values = []
-        for name in selected:
+        for name in ("Световой день", "Темнота"):
             by_year = {int(r["year"]): r for r in both if r["group"] == name}
             test = by_year[2025]
-            values.append([name, number(by_year[2024]["brier"]) if 2024 in by_year else "—", number(test["brier"]),
+            values.append([name, number(by_year[2024]["brier"]), number(test["brier"]),
                            percent(test["prevalence"]), f"{int(test['n']):,}".replace(",", " ")])
         table(fig, ["Освещение", "Brier 2024", "Brier 2025", "Тяжёлые, 2025", "ДТП, 2025"],
               values, [.06,.43,.58,.77,.94], gap=.105)
+        put(fig, .06, .36, "Как изменился состав ДТП с 2024 по 2025 год", 20, weight="bold")
+        show_shift(fig, feature_shift)
     else:
         metrics = archive["subgroups"]
         by_name = {r["group"]: r for r in observed if r["dimension"] == "Освещение"}
@@ -283,6 +309,16 @@ def groups(archive, slices, observed):
     return fig
 
 
+def show_shift(fig, feature_shift):
+    shift = {r["group"]: r for r in feature_shift if r["year_from"] == "2024" and r["year_to"] == "2025"}
+    for i, (key, label) in enumerate([("Темнота", "ДТП в темноте"), ("Оба поля", "Известны манёвр и место удара")]):
+        row = shift[key]
+        x = .06 + i*.477
+        put(fig, x, .29, label, 17, color=MUTED)
+        before, after = [number(100*float(row[col]), 2) for col in ("share_from", "share_to")]
+        put(fig, x, .237, f"с {before} % до {after} %", 20)
+
+
 def final_quality(archive, annual, feature_shift):
     winner = archive["frozen"]["winner"]
     rows = [r for r in annual if r["model"] == "CatBoost" and int(r["year"]) in (2024, 2025)]
@@ -291,9 +327,10 @@ def final_quality(archive, annual, feature_shift):
         rows = [dict(year=2024, n=archive["n"], brier=stage3["Brier"], ap=stage3["AP"],
                      prevalence=archive["positive"]/archive["n"], mean_probability=stage3["mean_probability"])]
     have_test = any(int(r["year"]) == 2025 for r in rows)
+    source = ("Повторное обучение с фиксированными настройками. Для проверки 2024 года использовали ДТП 2021–2023 годов, для теста 2025 года — ДТП 2021–2024 годов."
+              if have_test else "STATS19 и отчёт по выбору модели. Доли входных признаков рассчитаны среди всех зарегистрированных ДТП соответствующего года.")
     fig = page(8, "Итоговая проверка на следующем году" if have_test else "Качество в 2024 году и сдвиг данных в 2025-м",
-               "Brier оценивает точность вероятности, AP — порядок ДТП в рейтинге риска",
-               "STATS19 и финальный ноутбук. Доли входных признаков рассчитаны среди всех зарегистрированных ДТП соответствующего года.")
+               "Brier оценивает точность вероятности, AP — порядок ДТП в рейтинге риска", source)
     data = [[r["year"], f"{int(r['n']):,}".replace(",", " "), number(r["brier"], 5), number(r["ap"]),
              percent(r["prevalence"]), percent(r["mean_probability"])] for r in sorted(rows, key=lambda a: int(a["year"]))]
     if not have_test:
@@ -305,25 +342,29 @@ def final_quality(archive, annual, feature_shift):
         gap = 100 * (float(test["mean_probability"])-float(test["prevalence"]))
         direction = "выше" if gap>=0 else "ниже"
         text = f"В 2025 году средняя оценка {direction} фактической частоты на {number(abs(gap), 2)} п. п."
-        put(fig, .06, .321, body(text, 77), 22, color=TEAL, weight="bold")
+        put(fig, .06, .335, body(text, 77), 20, color=TEAL, weight="bold")
+        if "large_underestimates" in test:
+            missed, total = int(test["large_underestimates"]), int(test["positives"])
+            counts = f"{missed:,} из {total:,}".replace(",", " ")
+            put(fig, .06, .218, f"В {counts} тяжёлых ДТП модель оценила риск в 20 % или ниже.", 19)
     else:
-        shift = {r["group"]: r for r in feature_shift if r["year_from"] == "2024" and r["year_to"] == "2025"}
         put(fig, .06, .36, "Изменение состава ДТП с 2024 по 2025 год", 20, weight="bold")
-        for i, (key, label) in enumerate([("Темнота", "ДТП в темноте"), ("Оба поля", "Известны манёвр и место удара")]):
-            row = shift[key]
-            x = .06 + i*.477
-            put(fig, x, .29, label, 17, color=MUTED)
-            before, after = [number(100*float(row[col]), 2) for col in ("share_from", "share_to")]
-            put(fig, x, .237, f"с {before} % до {after} %", 20)
+        show_shift(fig, feature_shift)
         put(fig, .06, .135, "Brier и AP на отложенном тесте 2025 года пока не рассчитаны.", 19, color=TEAL, weight="bold")
     return fig
 
 
-def conclusion():
+def conclusion(annual):
     fig = page(9, "Выводы и границы применения", "Качество прогноза зависит от того, что действительно известно при первом сообщении",
                "Отчёты по EDA и выбору модели. Ограничения относятся к происхождению полей STATS19 и покрытию полицейской статистики.")
+    test = {r["model"]: r for r in annual if int(r["year"]) == 2025}
+    result = "В 2024 году относительное снижение Brier к логиту по времени и дороге составило 9,90 %."
+    if {"CatBoost", "Логит L2"}.issubset(test):
+        cb, l2 = test["CatBoost"], test["Логит L2"]
+        result = (f"На тесте 2025 года Brier у CatBoost составил {number(cb['brier'], 4)}, "
+                  f"у логита на тех же полях {number(l2['brier'], 4)}.")
     notes = [
-        ("Результат", "В 2024 году относительное снижение Brier к логиту по времени и дороге составило 9,90 %."),
+        ("Результат", result),
         ("Доступность признаков", "Полиция заполняет итоговую карточку после события. Состав первого сообщения приходится восстанавливать приближённо."),
         ("Область применения", "Данные описывают зарегистрированные ДТП с пострадавшими. Для оценки риска самого ДТП нужен транспортный поток."),
         ("Дальнейшая проверка", "Сопоставить время поступления сведений с карточками вызовов и проверить качество на фактически доступных полях.")
@@ -343,14 +384,14 @@ def main():
     args = parser.parse_args()
     archive = archived_results()
     expl = args.results / "explanations"
+    annual = read_rows(args.results / "annual.csv")
+    shift = read_rows(HERE / "results/observed_feature_shift.csv")
     figures = [
         cover(), eda(), design(), comparison(archive), fields(archive, read_rows(expl / "global_shap.csv")),
         examples(read_rows(expl / "cases.csv"), read_rows(expl / "local.csv"), read_rows(expl / "fidelity.csv"),
                  read_rows(HERE / "results/validation_observed_errors.csv")),
-        groups(archive, read_rows(args.results / "slices.csv"), read_rows(HERE / "results/validation_observed.csv")), final_quality(
-            archive, read_rows(args.results / "annual.csv"), read_rows(HERE / "results/observed_feature_shift.csv")
-        ),
-        conclusion()
+        groups(archive, read_rows(args.results / "slices.csv"), read_rows(HERE / "results/validation_observed.csv"), shift),
+        final_quality(archive, annual, shift), conclusion(annual)
     ]
     args.output.parent.mkdir(exist_ok=True, parents=True)
     if args.preview_dir:
