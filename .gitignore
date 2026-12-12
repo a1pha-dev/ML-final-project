@@ -4,3 +4,6 @@ AGENTS.md
 .latex-aux/
 *.synctex.gz
 .DS_Store
+
+__pycache__/
+.ipynb_checkpoints/
