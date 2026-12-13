@@ -1,0 +1,3029 @@
+{
+  "start": "2026-12-06T17:18:48.095905+00:00",
+  "finish": "2026-12-06T17:38:03.638003+00:00",
+  "metrics": "Brier",
+  "n": 100927,
+  "positive": 25069,
+  "input_columns": 222,
+  "frozen": {
+    "settings": {
+      "mask": {
+        "collision.carriageway_hazards": true,
+        "collision.carriageway_hazards_historic": true,
+        "collision.date": true,
+        "collision.first_road_class": true,
+        "collision.first_road_number": true,
+        "collision.junction_control": true,
+        "collision.junction_detail": true,
+        "collision.junction_detail_historic": true,
+        "collision.light_conditions": true,
+        "collision.local_authority_highway": true,
+        "collision.local_authority_ons_district": true,
+        "collision.lsoa_of_accident_location": true,
+        "collision.pedestrian_crossing": true,
+        "collision.pedestrian_crossing_human_control_historic": true,
+        "collision.pedestrian_crossing_physical_facilities_historic": true,
+        "collision.police_force": true,
+        "collision.road_surface_conditions": true,
+        "collision.road_type": true,
+        "collision.second_road_class": true,
+        "collision.second_road_number": true,
+        "collision.special_conditions_at_site": true,
+        "collision.speed_limit": true,
+        "collision.time": true,
+        "collision.trunk_road_flag": true,
+        "collision.urban_or_rural_area": true,
+        "collision.weather_conditions": true,
+        "vehicle.escooter_flag": true,
+        "vehicle.first_point_of_impact": true,
+        "vehicle.generic_make_model": true,
+        "vehicle.hit_object_in_carriageway": true,
+        "vehicle.hit_object_off_carriageway": true,
+        "vehicle.junction_location": true,
+        "vehicle.skidding_and_overturning": true,
+        "vehicle.towing_and_articulation": true,
+        "vehicle.vehicle_direction_from": true,
+        "vehicle.vehicle_direction_to": true,
+        "vehicle.vehicle_leaving_carriageway": true,
+        "vehicle.vehicle_left_hand_drive": true,
+        "vehicle.vehicle_location_restricted_lane": true,
+        "vehicle.vehicle_location_restricted_lane_historic": true,
+        "vehicle.vehicle_manoeuvre": true,
+        "vehicle.vehicle_manoeuvre_historic": true,
+        "vehicle.vehicle_type": true,
+        "collision.coordinates": true
+      },
+      "raw": [
+        "collision.carriageway_hazards",
+        "collision.carriageway_hazards_historic",
+        "collision.date",
+        "collision.first_road_class",
+        "collision.first_road_number",
+        "collision.junction_control",
+        "collision.junction_detail",
+        "collision.junction_detail_historic",
+        "collision.light_conditions",
+        "collision.local_authority_highway",
+        "collision.local_authority_ons_district",
+        "collision.lsoa_of_accident_location",
+        "collision.pedestrian_crossing",
+        "collision.pedestrian_crossing_human_control_historic",
+        "collision.pedestrian_crossing_physical_facilities_historic",
+        "collision.police_force",
+        "collision.road_surface_conditions",
+        "collision.road_type",
+        "collision.second_road_class",
+        "collision.second_road_number",
+        "collision.special_conditions_at_site",
+        "collision.speed_limit",
+        "collision.time",
+        "collision.trunk_road_flag",
+        "collision.urban_or_rural_area",
+        "collision.weather_conditions",
+        "vehicle.escooter_flag",
+        "vehicle.first_point_of_impact",
+        "vehicle.generic_make_model",
+        "vehicle.hit_object_in_carriageway",
+        "vehicle.hit_object_off_carriageway",
+        "vehicle.junction_location",
+        "vehicle.skidding_and_overturning",
+        "vehicle.towing_and_articulation",
+        "vehicle.vehicle_direction_from",
+        "vehicle.vehicle_direction_to",
+        "vehicle.vehicle_leaving_carriageway",
+        "vehicle.vehicle_left_hand_drive",
+        "vehicle.vehicle_location_restricted_lane",
+        "vehicle.vehicle_location_restricted_lane_historic",
+        "vehicle.vehicle_manoeuvre",
+        "vehicle.vehicle_manoeuvre_historic",
+        "vehicle.vehicle_type",
+        "collision.latitude",
+        "collision.location_easting_osgr",
+        "collision.location_northing_osgr",
+        "collision.longitude"
+      ],
+      "mask_trial": 0,
+      "tuned_trial": 21,
+      "params": {
+        "iterations": 350,
+        "depth": 7,
+        "learning_rate": 0.11135821455165337,
+        "l2_leaf_reg": 15.34859123866561,
+        "bagging_temperature": 0.02283890828585816
+      },
+      "design": "Маска Optuna",
+      "brier_search": 0.15808954189960286,
+      "calibration": [
+        0.03390050558129509,
+        1.0053061297381918
+      ],
+      "weight": 1.0
+    },
+    "selection": {
+      "Константа": {
+        "Brier": 0.18515137526006722,
+        "AP": 0.24496126945927651,
+        "mean_probability": 0.2309566510820767
+      },
+      "Логит EDA": {
+        "Brier": 0.18063340883841528,
+        "AP": 0.3196077869797462,
+        "mean_probability": 0.23399115498690168
+      },
+      "Логит L2, все": {
+        "Brier": 0.16656370533562334,
+        "AP": 0.43666248627482274,
+        "mean_probability": 0.2387228597567868
+      },
+      "Дерево, все": {
+        "Brier": 0.17271299492780212,
+        "AP": 0.3838918857532803,
+        "mean_probability": 0.24058196494660666
+      },
+      "Случайный лес, все": {
+        "Brier": 0.17010491341728562,
+        "AP": 0.4247009794922604,
+        "mean_probability": 0.23905567742680034
+      },
+      "CatBoost, исходные 35": {
+        "Brier": 0.17620695328208555,
+        "AP": 0.36412137192336846,
+        "mean_probability": 0.24199689856538772
+      },
+      "CatBoost, 35 + типы": {
+        "Brier": 0.1697956505007877,
+        "AP": 0.4187961849230947,
+        "mean_probability": 0.24049713245624402
+      },
+      "CatBoost, типы + условия": {
+        "Brier": 0.1693883663365048,
+        "AP": 0.4223457942922698,
+        "mean_probability": 0.23990162577026297
+      },
+      "CatBoost, все поля": {
+        "Brier": 0.1629599397753921,
+        "AP": 0.460858599405874,
+        "mean_probability": 0.236651775858745
+      },
+      "CatBoost, без дубликатов": {
+        "Brier": 0.16298866201795903,
+        "AP": 0.4607836240577015,
+        "mean_probability": 0.23685788939304522
+      },
+      "CatBoost, корреляция": {
+        "Brier": 0.16321076275091656,
+        "AP": 0.45832821152152825,
+        "mean_probability": 0.23715939450592138
+      },
+      "CatBoost, SelectKBest MI": {
+        "Brier": 0.16640559264957883,
+        "AP": 0.43908747142524895,
+        "mean_probability": 0.23585297618593593
+      },
+      "CatBoost, отбор L1": {
+        "Brier": 0.16305790592868113,
+        "AP": 0.4595780495125267,
+        "mean_probability": 0.23764671192094103
+      },
+      "CatBoost, порог по шуму": {
+        "Brier": 0.16549507883022835,
+        "AP": 0.4432562149706924,
+        "mean_probability": 0.23772502356045933
+      },
+      "CatBoost, маска Optuna": {
+        "Brier": 0.1629599397753921,
+        "AP": 0.460858599405874,
+        "mean_probability": 0.236651775858745
+      },
+      "CatBoost + тюнинг": {
+        "Brier": 0.16167938657026398,
+        "AP": 0.46815601093674064,
+        "mean_probability": 0.23800837698040395
+      },
+      "CatBoost + аномалии": {
+        "Brier": 0.16291633527365953,
+        "AP": 0.46127928341432806,
+        "mean_probability": 0.23664300258239251
+      },
+      "Калибровка CatBoost": {
+        "Brier": 0.16161130992764078,
+        "AP": 0.46815601093674064,
+        "mean_probability": 0.24259596067191228
+      },
+      "Смесь с моделью по типам": {
+        "Brier": 0.16167938657026398,
+        "AP": 0.46815601093674064,
+        "mean_probability": 0.23800837698040395
+      },
+      "Ученик, исходные": {
+        "Brier": 0.16735037100903719,
+        "AP": 0.4313029586222661,
+        "mean_probability": 0.2362185493178095
+      },
+      "Ученик, SHAP": {
+        "Brier": 0.16518166644763804,
+        "AP": 0.4441955802927181,
+        "mean_probability": 0.23533306814146626
+      },
+      "Ученик, исходные + SHAP": {
+        "Brier": 0.16526676262736373,
+        "AP": 0.44269762548294006,
+        "mean_probability": 0.2361312267087053
+      }
+    },
+    "winner": "Калибровка CatBoost",
+    "n": 53188,
+    "utc": "2026-12-06T17:33:52.660599+00:00",
+    "features": [
+      "месяц",
+      "день",
+      "час",
+      "speed_limit",
+      "urban_or_rural_area",
+      "first_road_class",
+      "road_type",
+      "sin_hour",
+      "cos_hour",
+      "sin_month",
+      "cos_month",
+      "grid_5km",
+      "junction_detail",
+      "second_road_class",
+      "east_km",
+      "north_km",
+      "grid_1km",
+      "district",
+      "route",
+      "trunk",
+      "minute_sin",
+      "minute_cos",
+      "week_sin",
+      "week_cos",
+      "sun_elevation",
+      "prior_grid_5km",
+      "prior_route",
+      "prior_district",
+      "knn_rate_16",
+      "knn_dist_16",
+      "knn_rate_64",
+      "knn_dist_64",
+      "count_30d",
+      "count_365d",
+      "days_since_archive_event",
+      "local_authority_highway",
+      "lsoa_of_accident_location",
+      "second_road_number",
+      "junction_control",
+      "light_conditions",
+      "weather_conditions",
+      "road_surface_conditions",
+      "police_area_map",
+      "junction_geometry",
+      "physical_crossing_map",
+      "reported_crossing_control",
+      "reported_site_condition",
+      "reported_obstacle",
+      "bicycle",
+      "speed_if_bicycle",
+      "motorbike",
+      "speed_if_motorbike",
+      "car",
+      "speed_if_car",
+      "taxi",
+      "speed_if_taxi",
+      "bus",
+      "speed_if_bus",
+      "van",
+      "speed_if_van",
+      "lorry",
+      "speed_if_lorry",
+      "personal_mobility",
+      "speed_if_personal_mobility",
+      "type_horse",
+      "type_agricultural",
+      "type_tram",
+      "type_other_reported",
+      "escooter_flag=0",
+      "escooter_flag=1",
+      "escooter_flag=other",
+      "towing_and_articulation=0.0",
+      "towing_and_articulation=1.0",
+      "towing_and_articulation=2.0",
+      "towing_and_articulation=3.0",
+      "towing_and_articulation=4.0",
+      "towing_and_articulation=5.0",
+      "towing_and_articulation=other",
+      "vehicle_manoeuvre=1.0",
+      "vehicle_manoeuvre=2.0",
+      "vehicle_manoeuvre=3.0",
+      "vehicle_manoeuvre=4.0",
+      "vehicle_manoeuvre=5.0",
+      "vehicle_manoeuvre=6.0",
+      "vehicle_manoeuvre=7.0",
+      "vehicle_manoeuvre=8.0",
+      "vehicle_manoeuvre=9.0",
+      "vehicle_manoeuvre=10.0",
+      "vehicle_manoeuvre=11.0",
+      "vehicle_manoeuvre=12.0",
+      "vehicle_manoeuvre=13.0",
+      "vehicle_manoeuvre=14.0",
+      "vehicle_manoeuvre=15.0",
+      "vehicle_manoeuvre=19.0",
+      "vehicle_manoeuvre=other",
+      "bicycle/turn",
+      "bicycle/ahead",
+      "bicycle/stationary",
+      "bicycle/passing",
+      "motorbike/turn",
+      "motorbike/ahead",
+      "motorbike/stationary",
+      "motorbike/passing",
+      "car/turn",
+      "car/ahead",
+      "car/stationary",
+      "car/passing",
+      "vehicle_direction_from=0.0",
+      "vehicle_direction_from=1.0",
+      "vehicle_direction_from=2.0",
+      "vehicle_direction_from=3.0",
+      "vehicle_direction_from=4.0",
+      "vehicle_direction_from=5.0",
+      "vehicle_direction_from=6.0",
+      "vehicle_direction_from=7.0",
+      "vehicle_direction_from=8.0",
+      "vehicle_direction_from=other",
+      "vehicle_direction_to=0.0",
+      "vehicle_direction_to=1.0",
+      "vehicle_direction_to=2.0",
+      "vehicle_direction_to=3.0",
+      "vehicle_direction_to=4.0",
+      "vehicle_direction_to=5.0",
+      "vehicle_direction_to=6.0",
+      "vehicle_direction_to=7.0",
+      "vehicle_direction_to=8.0",
+      "vehicle_direction_to=other",
+      "vehicle_location_restricted_lane=0.0",
+      "vehicle_location_restricted_lane=1.0",
+      "vehicle_location_restricted_lane=2.0",
+      "vehicle_location_restricted_lane=4.0",
+      "vehicle_location_restricted_lane=5.0",
+      "vehicle_location_restricted_lane=6.0",
+      "vehicle_location_restricted_lane=9.0",
+      "vehicle_location_restricted_lane=other",
+      "junction_location=0.0",
+      "junction_location=1.0",
+      "junction_location=2.0",
+      "junction_location=3.0",
+      "junction_location=4.0",
+      "junction_location=5.0",
+      "junction_location=6.0",
+      "junction_location=7.0",
+      "junction_location=8.0",
+      "junction_location=other",
+      "skidding_and_overturning=0.0",
+      "skidding_and_overturning=1.0",
+      "skidding_and_overturning=2.0",
+      "skidding_and_overturning=3.0",
+      "skidding_and_overturning=4.0",
+      "skidding_and_overturning=5.0",
+      "skidding_and_overturning=other",
+      "hit_object_in_carriageway=0.0",
+      "hit_object_in_carriageway=1.0",
+      "hit_object_in_carriageway=2.0",
+      "hit_object_in_carriageway=4.0",
+      "hit_object_in_carriageway=5.0",
+      "hit_object_in_carriageway=6.0",
+      "hit_object_in_carriageway=7.0",
+      "hit_object_in_carriageway=8.0",
+      "hit_object_in_carriageway=9.0",
+      "hit_object_in_carriageway=10.0",
+      "hit_object_in_carriageway=11.0",
+      "hit_object_in_carriageway=12.0",
+      "hit_object_in_carriageway=other",
+      "vehicle_leaving_carriageway=0.0",
+      "vehicle_leaving_carriageway=1.0",
+      "vehicle_leaving_carriageway=2.0",
+      "vehicle_leaving_carriageway=3.0",
+      "vehicle_leaving_carriageway=4.0",
+      "vehicle_leaving_carriageway=5.0",
+      "vehicle_leaving_carriageway=6.0",
+      "vehicle_leaving_carriageway=7.0",
+      "vehicle_leaving_carriageway=8.0",
+      "vehicle_leaving_carriageway=other",
+      "hit_object_off_carriageway=0.0",
+      "hit_object_off_carriageway=1.0",
+      "hit_object_off_carriageway=2.0",
+      "hit_object_off_carriageway=3.0",
+      "hit_object_off_carriageway=4.0",
+      "hit_object_off_carriageway=5.0",
+      "hit_object_off_carriageway=6.0",
+      "hit_object_off_carriageway=7.0",
+      "hit_object_off_carriageway=8.0",
+      "hit_object_off_carriageway=9.0",
+      "hit_object_off_carriageway=10.0",
+      "hit_object_off_carriageway=11.0",
+      "hit_object_off_carriageway=other",
+      "first_point_of_impact=0.0",
+      "first_point_of_impact=1.0",
+      "first_point_of_impact=2.0",
+      "first_point_of_impact=3.0",
+      "first_point_of_impact=4.0",
+      "first_point_of_impact=other",
+      "vehicle_left_hand_drive=1.0",
+      "vehicle_left_hand_drive=2.0",
+      "vehicle_left_hand_drive=other",
+      "generic_make_model=AUDI A3",
+      "generic_make_model=BMW 1 SERIES",
+      "generic_make_model=BMW 3 SERIES",
+      "generic_make_model=BMW 5 SERIES",
+      "generic_make_model=FORD FIESTA",
+      "generic_make_model=FORD FOCUS",
+      "generic_make_model=FORD TRANSIT",
+      "generic_make_model=FORD TRANSIT CUSTOM",
+      "generic_make_model=HONDA CIVIC",
+      "generic_make_model=HONDA WW125",
+      "generic_make_model=MERCEDES A CLASS",
+      "generic_make_model=MERCEDES C CLASS",
+      "generic_make_model=MERCEDES SPRINTER",
+      "generic_make_model=MINI COOPER",
+      "generic_make_model=NISSAN QASHQAI",
+      "generic_make_model=RENAULT CLIO",
+      "generic_make_model=TOYOTA PRIUS",
+      "generic_make_model=TOYOTA YARIS",
+      "generic_make_model=VAUXHALL ASTRA",
+      "generic_make_model=VAUXHALL CORSA",
+      "generic_make_model=VAUXHALL ZAFIRA",
+      "generic_make_model=VOLKSWAGEN GOLF",
+      "generic_make_model=VOLKSWAGEN POLO",
+      "generic_make_model=YAMAHA GPD",
+      "generic_make_model=other"
+    ]
+  },
+  "validation": {
+    "Константа": {
+      "Brier": 0.18691727663849733,
+      "AP": 0.24838744835376064,
+      "mean_probability": 0.23334907129941002
+    },
+    "Логит EDA": {
+      "Brier": 0.18287341649285663,
+      "AP": 0.3168912292464183,
+      "mean_probability": 0.23349301295842798
+    },
+    "Логит L2, все": {
+      "Brier": 0.1774772791243713,
+      "AP": 0.4146827669997352,
+      "mean_probability": 0.2859000616729051
+    },
+    "Дерево, все": {
+      "Brier": 0.17585628722040553,
+      "AP": 0.37673499987139986,
+      "mean_probability": 0.24147513616555968
+    },
+    "Случайный лес, все": {
+      "Brier": 0.1728524879607991,
+      "AP": 0.4153974650314689,
+      "mean_probability": 0.24436634013883624
+    },
+    "CatBoost, исходные 35": {
+      "Brier": 0.17913454107025076,
+      "AP": 0.35755976283102386,
+      "mean_probability": 0.2318163137568422
+    },
+    "CatBoost, 35 + типы": {
+      "Brier": 0.17364148623197018,
+      "AP": 0.4075434264867433,
+      "mean_probability": 0.22923895461003252
+    },
+    "CatBoost, типы + условия": {
+      "Brier": 0.1732399822188515,
+      "AP": 0.4105091170060111,
+      "mean_probability": 0.22947371800717073
+    },
+    "CatBoost, все поля": {
+      "Brier": 0.16595886745313498,
+      "AP": 0.4533627697060927,
+      "mean_probability": 0.24194563503245253
+    },
+    "CatBoost, без дубликатов": {
+      "Brier": 0.1658996018463188,
+      "AP": 0.4539561874985823,
+      "mean_probability": 0.2404474031780091
+    },
+    "CatBoost, корреляция": {
+      "Brier": 0.16597111174505932,
+      "AP": 0.45304610094951714,
+      "mean_probability": 0.24214766306248484
+    },
+    "CatBoost, SelectKBest MI": {
+      "Brier": 0.1690720125267237,
+      "AP": 0.43283325922140525,
+      "mean_probability": 0.24187345488628328
+    },
+    "CatBoost, отбор L1": {
+      "Brier": 0.1664460409472582,
+      "AP": 0.4494909218740383,
+      "mean_probability": 0.24393730282099602
+    },
+    "CatBoost, порог по шуму": {
+      "Brier": 0.16977842165001844,
+      "AP": 0.4259913061017113,
+      "mean_probability": 0.24213038207815527
+    },
+    "CatBoost, маска Optuna": {
+      "Brier": 0.16595886745313498,
+      "AP": 0.4533627697060927,
+      "mean_probability": 0.24194563503245253
+    },
+    "CatBoost + тюнинг": {
+      "Brier": 0.16483223853529022,
+      "AP": 0.46058065409732185,
+      "mean_probability": 0.24108706347384234
+    },
+    "CatBoost + аномалии": {
+      "Brier": 0.1659918395886882,
+      "AP": 0.45323085293118687,
+      "mean_probability": 0.2401354363361118
+    },
+    "Калибровка CatBoost": {
+      "Brier": 0.1647770195509495,
+      "AP": 0.46058065409732185,
+      "mean_probability": 0.24572550627555526
+    },
+    "Смесь с моделью по типам": {
+      "Brier": 0.16483223853529022,
+      "AP": 0.46058065409732185,
+      "mean_probability": 0.24108706347384234
+    },
+    "Ученик, исходные": {
+      "Brier": 0.17042178223002696,
+      "AP": 0.42109814593042993,
+      "mean_probability": 0.24125901850374395
+    },
+    "Ученик, SHAP": {
+      "Brier": 0.1684390239205728,
+      "AP": 0.43651056007472117,
+      "mean_probability": 0.24388025369484573
+    },
+    "Ученик, исходные + SHAP": {
+      "Brier": 0.1684509291221566,
+      "AP": 0.4364085831917959,
+      "mean_probability": 0.24284464053355317
+    },
+    "Архив, 35 + типы ТС": {
+      "Brier": 0.17366537060730095,
+      "AP": 0.40756233855141016,
+      "mean_probability": 0.22991252223458872
+    },
+    "Архив, типы ТС + условия": {
+      "Brier": 0.17330123948201426,
+      "AP": 0.40985402159935347,
+      "mean_probability": 0.2297539982707671
+    },
+    "Архив, карта": {
+      "Brier": 0.17928860540855657,
+      "AP": 0.3572874500081169,
+      "mean_probability": 0.2314680976945458
+    },
+    "Архив, шесть полей": {
+      "Brier": 0.17967741174627214,
+      "AP": 0.3534539815257112,
+      "mean_probability": 0.24062518173944678
+    },
+    "Повтор исходного CatBoost": {
+      "Brier": 0.17349872159368032,
+      "AP": 0.40855377949593,
+      "mean_probability": 0.23049625336580576
+    }
+  },
+  "extra23": {
+    "Повтор исходного CatBoost": {
+      "Brier": 0.16959008602993017,
+      "AP": 0.42081181555542946,
+      "mean_probability": 0.23934934743847333
+    }
+  },
+  "info": {
+    "Константа": {
+      "n_features": 0,
+      "train_rows": 311349,
+      "design": "Частота в обучении",
+      "params": {}
+    },
+    "Логит EDA": {
+      "n_features": 7,
+      "train_rows": 311349,
+      "design": "Дорога и время из EDA",
+      "params": {
+        "C": 1,
+        "max_iter": 400,
+        "tol": 1e-06
+      }
+    },
+    "Логит L2, все": {
+      "n_features": 222,
+      "train_rows": 100000,
+      "design": "Все допустимые",
+      "params": {
+        "C": 0.3
+      }
+    },
+    "Дерево, все": {
+      "n_features": 222,
+      "train_rows": 65000,
+      "design": "Все допустимые",
+      "params": {
+        "max_depth": 7,
+        "min_samples_leaf": 90
+      }
+    },
+    "Случайный лес, все": {
+      "n_features": 222,
+      "train_rows": 65000,
+      "design": "Все допустимые",
+      "params": {
+        "n_estimators": 80,
+        "max_depth": 15,
+        "min_samples_leaf": 35
+      }
+    },
+    "CatBoost, исходные 35": {
+      "n_features": 35,
+      "train_rows": 311349,
+      "design": "CatBoost, исходные 35",
+      "params": {
+        "iterations": 400,
+        "depth": 5,
+        "learning_rate": 0.08,
+        "l2_leaf_reg": 3.0,
+        "bagging_temperature": 1.0
+      }
+    },
+    "CatBoost, 35 + типы": {
+      "n_features": 43,
+      "train_rows": 311349,
+      "design": "CatBoost, 35 + типы",
+      "params": {
+        "iterations": 400,
+        "depth": 5,
+        "learning_rate": 0.08,
+        "l2_leaf_reg": 3.0,
+        "bagging_temperature": 1.0
+      }
+    },
+    "CatBoost, типы + условия": {
+      "n_features": 46,
+      "train_rows": 311349,
+      "design": "CatBoost, типы + условия",
+      "params": {
+        "iterations": 400,
+        "depth": 5,
+        "learning_rate": 0.08,
+        "l2_leaf_reg": 3.0,
+        "bagging_temperature": 1.0
+      }
+    },
+    "CatBoost, все поля": {
+      "n_features": 222,
+      "train_rows": 311349,
+      "design": "CatBoost, все поля",
+      "params": {
+        "iterations": 400,
+        "depth": 5,
+        "learning_rate": 0.08,
+        "l2_leaf_reg": 3.0,
+        "bagging_temperature": 1.0
+      }
+    },
+    "CatBoost, без дубликатов": {
+      "n_features": 221,
+      "train_rows": 311349,
+      "design": "CatBoost, без дубликатов",
+      "params": {
+        "iterations": 400,
+        "depth": 5,
+        "learning_rate": 0.08,
+        "l2_leaf_reg": 3.0,
+        "bagging_temperature": 1.0
+      }
+    },
+    "CatBoost, корреляция": {
+      "n_features": 217,
+      "train_rows": 311349,
+      "design": "CatBoost, корреляция",
+      "params": {
+        "iterations": 400,
+        "depth": 5,
+        "learning_rate": 0.08,
+        "l2_leaf_reg": 3.0,
+        "bagging_temperature": 1.0
+      }
+    },
+    "CatBoost, SelectKBest MI": {
+      "n_features": 110,
+      "train_rows": 311349,
+      "design": "CatBoost, SelectKBest MI",
+      "params": {
+        "iterations": 400,
+        "depth": 5,
+        "learning_rate": 0.08,
+        "l2_leaf_reg": 3.0,
+        "bagging_temperature": 1.0
+      }
+    },
+    "CatBoost, отбор L1": {
+      "n_features": 177,
+      "train_rows": 311349,
+      "design": "CatBoost, отбор L1",
+      "params": {
+        "iterations": 400,
+        "depth": 5,
+        "learning_rate": 0.08,
+        "l2_leaf_reg": 3.0,
+        "bagging_temperature": 1.0
+      }
+    },
+    "CatBoost, порог по шуму": {
+      "n_features": 25,
+      "train_rows": 311349,
+      "design": "CatBoost, порог по шуму",
+      "params": {
+        "iterations": 400,
+        "depth": 5,
+        "learning_rate": 0.08,
+        "l2_leaf_reg": 3.0,
+        "bagging_temperature": 1.0
+      }
+    },
+    "CatBoost, маска Optuna": {
+      "n_features": 222,
+      "train_rows": 311349,
+      "design": "CatBoost, маска Optuna",
+      "params": {
+        "iterations": 400,
+        "depth": 5,
+        "learning_rate": 0.08,
+        "l2_leaf_reg": 3.0,
+        "bagging_temperature": 1.0
+      }
+    },
+    "CatBoost + тюнинг": {
+      "n_features": 222,
+      "train_rows": 311349,
+      "design": "CatBoost + тюнинг",
+      "params": {
+        "iterations": 350,
+        "depth": 7,
+        "learning_rate": 0.11135821455165337,
+        "l2_leaf_reg": 15.34859123866561,
+        "bagging_temperature": 0.02283890828585816
+      }
+    },
+    "CatBoost + аномалии": {
+      "n_features": 224,
+      "train_rows": 311349,
+      "design": "Все + Тьюки + Isolation Forest",
+      "params": {
+        "iterations": 400,
+        "depth": 5,
+        "learning_rate": 0.08,
+        "l2_leaf_reg": 3.0,
+        "bagging_temperature": 1.0
+      }
+    },
+    "Калибровка CatBoost": {
+      "n_features": 222,
+      "train_rows": 311349,
+      "design": "Маска Optuna",
+      "params": {
+        "iterations": 350,
+        "depth": 7,
+        "learning_rate": 0.11135821455165337,
+        "l2_leaf_reg": 15.34859123866561,
+        "bagging_temperature": 0.02283890828585816,
+        "calibration": [
+          0.03390050558129509,
+          1.0053061297381918
+        ]
+      }
+    },
+    "Смесь с моделью по типам": {
+      "n_features": 222,
+      "train_rows": 311349,
+      "design": "Настроенная модель и типы с условиями",
+      "params": {
+        "weight": 1.0,
+        "tuned": {
+          "iterations": 350,
+          "depth": 7,
+          "learning_rate": 0.11135821455165337,
+          "l2_leaf_reg": 15.34859123866561,
+          "bagging_temperature": 0.02283890828585816
+        },
+        "specialist": {
+          "iterations": 400,
+          "depth": 5,
+          "learning_rate": 0.08,
+          "l2_leaf_reg": 3.0,
+          "bagging_temperature": 1.0
+        }
+      }
+    },
+    "Ученик, исходные": {
+      "n_features": 222,
+      "train_rows": 16000,
+      "design": "Одинаковая выборка ученика",
+      "params": {
+        "iterations": 160,
+        "depth": 4,
+        "learning_rate": 0.08,
+        "l2_leaf_reg": 3.0,
+        "bagging_temperature": 1.0
+      }
+    },
+    "Ученик, SHAP": {
+      "n_features": 222,
+      "train_rows": 16000,
+      "design": "Одинаковая выборка ученика",
+      "params": {
+        "iterations": 160,
+        "depth": 4,
+        "learning_rate": 0.08,
+        "l2_leaf_reg": 3.0,
+        "bagging_temperature": 1.0
+      }
+    },
+    "Ученик, исходные + SHAP": {
+      "n_features": 444,
+      "train_rows": 16000,
+      "design": "Одинаковая выборка ученика",
+      "params": {
+        "iterations": 160,
+        "depth": 4,
+        "learning_rate": 0.08,
+        "l2_leaf_reg": 3.0,
+        "bagging_temperature": 1.0
+      }
+    },
+    "Повтор исходного CatBoost": {
+      "n_features": 43,
+      "train_rows": 311349,
+      "design": "35 + 8 типов ТС",
+      "params": {
+        "iterations": 400,
+        "depth": 5,
+        "learning_rate": 0.08,
+        "one_hot_max_size": 255,
+        "max_ctr_complexity": 1,
+        "random_seed": 42,
+        "thread_count": 4
+      }
+    }
+  },
+  "folds": [
+    [
+      "2022-07-01",
+      "2023-01-01"
+    ],
+    [
+      "2023-01-01",
+      "2023-07-01"
+    ]
+  ],
+  "trials": {
+    "masks": [
+      {
+        "number": 0,
+        "brier": 0.15917732419180336,
+        "brier_by_fold": [
+          0.160423295017086,
+          0.15785945448220298
+        ],
+        "n_by_fold": [
+          222,
+          222
+        ],
+        "excluded": []
+      },
+      {
+        "number": 1,
+        "brier": 0.16540796337339408,
+        "brier_by_fold": [
+          0.16672043234024206,
+          0.16401975823961248
+        ],
+        "n_by_fold": [
+          58,
+          58
+        ],
+        "excluded": [
+          "collision.carriageway_hazards",
+          "collision.carriageway_hazards_historic",
+          "collision.junction_control",
+          "collision.junction_detail_historic",
+          "collision.local_authority_highway",
+          "collision.lsoa_of_accident_location",
+          "collision.pedestrian_crossing",
+          "collision.pedestrian_crossing_human_control_historic",
+          "collision.pedestrian_crossing_physical_facilities_historic",
+          "collision.police_force",
+          "collision.second_road_number",
+          "collision.special_conditions_at_site",
+          "vehicle.escooter_flag",
+          "vehicle.first_point_of_impact",
+          "vehicle.generic_make_model",
+          "vehicle.hit_object_in_carriageway",
+          "vehicle.hit_object_off_carriageway",
+          "vehicle.junction_location",
+          "vehicle.skidding_and_overturning",
+          "vehicle.towing_and_articulation",
+          "vehicle.vehicle_direction_from",
+          "vehicle.vehicle_direction_to",
+          "vehicle.vehicle_leaving_carriageway",
+          "vehicle.vehicle_left_hand_drive",
+          "vehicle.vehicle_location_restricted_lane",
+          "vehicle.vehicle_location_restricted_lane_historic",
+          "vehicle.vehicle_manoeuvre",
+          "vehicle.vehicle_manoeuvre_historic"
+        ]
+      },
+      {
+        "number": 2,
+        "brier": 0.16008791631648878,
+        "brier_by_fold": [
+          0.16123054586182164,
+          0.15887935120683055
+        ],
+        "n_by_fold": [
+          157,
+          157
+        ],
+        "excluded": [
+          "collision.carriageway_hazards",
+          "collision.carriageway_hazards_historic",
+          "collision.first_road_class",
+          "collision.first_road_number",
+          "collision.junction_control",
+          "collision.junction_detail",
+          "collision.junction_detail_historic",
+          "collision.light_conditions",
+          "collision.lsoa_of_accident_location",
+          "collision.pedestrian_crossing",
+          "collision.pedestrian_crossing_human_control_historic",
+          "collision.pedestrian_crossing_physical_facilities_historic",
+          "collision.road_surface_conditions",
+          "collision.road_type",
+          "collision.second_road_class",
+          "collision.second_road_number",
+          "collision.special_conditions_at_site",
+          "collision.time",
+          "collision.trunk_road_flag",
+          "collision.urban_or_rural_area",
+          "collision.weather_conditions",
+          "vehicle.escooter_flag",
+          "vehicle.generic_make_model",
+          "vehicle.towing_and_articulation",
+          "vehicle.vehicle_left_hand_drive"
+        ]
+      },
+      {
+        "number": 3,
+        "brier": 0.159237824057689,
+        "brier_by_fold": [
+          0.16044291764060906,
+          0.15796319041624413
+        ],
+        "n_by_fold": [
+          217,
+          217
+        ],
+        "excluded": [
+          "collision.carriageway_hazards",
+          "collision.carriageway_hazards_historic",
+          "collision.pedestrian_crossing_human_control_historic",
+          "collision.second_road_class",
+          "collision.special_conditions_at_site",
+          "collision.urban_or_rural_area"
+        ]
+      },
+      {
+        "number": 4,
+        "brier": 0.16043616596645846,
+        "brier_by_fold": [
+          0.16164512812740917,
+          0.15915744051025968
+        ],
+        "n_by_fold": [
+          122,
+          122
+        ],
+        "excluded": [
+          "collision.carriageway_hazards",
+          "collision.carriageway_hazards_historic",
+          "collision.junction_control",
+          "collision.light_conditions",
+          "collision.lsoa_of_accident_location",
+          "collision.pedestrian_crossing",
+          "collision.pedestrian_crossing_human_control_historic",
+          "collision.pedestrian_crossing_physical_facilities_historic",
+          "collision.road_surface_conditions",
+          "collision.road_type",
+          "collision.second_road_class",
+          "collision.second_road_number",
+          "collision.special_conditions_at_site",
+          "collision.trunk_road_flag",
+          "collision.urban_or_rural_area",
+          "collision.weather_conditions",
+          "vehicle.escooter_flag",
+          "vehicle.generic_make_model",
+          "vehicle.hit_object_off_carriageway",
+          "vehicle.junction_location",
+          "vehicle.skidding_and_overturning",
+          "vehicle.towing_and_articulation",
+          "vehicle.vehicle_leaving_carriageway",
+          "vehicle.vehicle_left_hand_drive",
+          "vehicle.vehicle_location_restricted_lane",
+          "vehicle.vehicle_location_restricted_lane_historic"
+        ]
+      },
+      {
+        "number": 5,
+        "brier": 0.15945437667462858,
+        "brier_by_fold": [
+          0.16067291308061118,
+          0.1581655244905291
+        ],
+        "n_by_fold": [
+          217,
+          217
+        ],
+        "excluded": [
+          "collision.carriageway_hazards",
+          "collision.carriageway_hazards_historic",
+          "collision.light_conditions",
+          "collision.road_surface_conditions",
+          "collision.special_conditions_at_site",
+          "collision.weather_conditions"
+        ]
+      },
+      {
+        "number": 6,
+        "brier": 0.15936927885024757,
+        "brier_by_fold": [
+          0.16061824246142495,
+          0.1580482436557113
+        ],
+        "n_by_fold": [
+          198,
+          198
+        ],
+        "excluded": [
+          "collision.date",
+          "collision.time"
+        ]
+      },
+      {
+        "number": 7,
+        "brier": 0.15978194982339414,
+        "brier_by_fold": [
+          0.16106705983499622,
+          0.1584226823963976
+        ],
+        "n_by_fold": [
+          207,
+          207
+        ],
+        "excluded": [
+          "collision.first_road_class",
+          "collision.first_road_number",
+          "collision.road_type",
+          "collision.speed_limit",
+          "collision.trunk_road_flag",
+          "collision.urban_or_rural_area"
+        ]
+      },
+      {
+        "number": 8,
+        "brier": 0.15923341367259214,
+        "brier_by_fold": [
+          0.16041522289533588,
+          0.15798340801790353
+        ],
+        "n_by_fold": [
+          215,
+          215
+        ],
+        "excluded": [
+          "collision.junction_control",
+          "collision.junction_detail",
+          "collision.junction_detail_historic",
+          "collision.pedestrian_crossing",
+          "collision.pedestrian_crossing_human_control_historic",
+          "collision.pedestrian_crossing_physical_facilities_historic",
+          "collision.second_road_class",
+          "collision.second_road_number"
+        ]
+      },
+      {
+        "number": 9,
+        "brier": 0.15925649653372548,
+        "brier_by_fold": [
+          0.16060791415384124,
+          0.1578270952103302
+        ],
+        "n_by_fold": [
+          217,
+          217
+        ],
+        "excluded": [
+          "collision.local_authority_highway",
+          "collision.local_authority_ons_district",
+          "collision.lsoa_of_accident_location",
+          "collision.police_force"
+        ]
+      },
+      {
+        "number": 10,
+        "brier": 0.1649203960475755,
+        "brier_by_fold": [
+          0.16605628415792897,
+          0.163718961388148
+        ],
+        "n_by_fold": [
+          180,
+          180
+        ],
+        "excluded": [
+          "vehicle.escooter_flag",
+          "vehicle.towing_and_articulation",
+          "vehicle.vehicle_type"
+        ]
+      },
+      {
+        "number": 11,
+        "brier": 0.16461699733012566,
+        "brier_by_fold": [
+          0.1658679824494353,
+          0.16329382397610667
+        ],
+        "n_by_fold": [
+          106,
+          106
+        ],
+        "excluded": [
+          "vehicle.first_point_of_impact",
+          "vehicle.hit_object_in_carriageway",
+          "vehicle.hit_object_off_carriageway",
+          "vehicle.junction_location",
+          "vehicle.skidding_and_overturning",
+          "vehicle.vehicle_direction_from",
+          "vehicle.vehicle_direction_to",
+          "vehicle.vehicle_leaving_carriageway",
+          "vehicle.vehicle_location_restricted_lane",
+          "vehicle.vehicle_location_restricted_lane_historic",
+          "vehicle.vehicle_manoeuvre",
+          "vehicle.vehicle_manoeuvre_historic"
+        ]
+      },
+      {
+        "number": 12,
+        "brier": 0.15936638924738022,
+        "brier_by_fold": [
+          0.16056626001436974,
+          0.1580972798050369
+        ],
+        "n_by_fold": [
+          194,
+          194
+        ],
+        "excluded": [
+          "vehicle.generic_make_model",
+          "vehicle.vehicle_left_hand_drive"
+        ]
+      },
+      {
+        "number": 13,
+        "brier": 0.15961723350638168,
+        "brier_by_fold": [
+          0.16084066130644903,
+          0.1583232076697606
+        ],
+        "n_by_fold": [
+          207,
+          207
+        ],
+        "excluded": [
+          "collision.coordinates"
+        ]
+      },
+      {
+        "number": 14,
+        "brier": 0.15952974969660783,
+        "brier_by_fold": [
+          0.16077489059608452,
+          0.1582127578037738
+        ],
+        "n_by_fold": [
+          185,
+          185
+        ],
+        "excluded": [
+          "collision.first_road_class",
+          "collision.junction_detail",
+          "collision.junction_detail_historic",
+          "collision.light_conditions",
+          "collision.local_authority_highway",
+          "collision.pedestrian_crossing",
+          "collision.pedestrian_crossing_human_control_historic",
+          "collision.pedestrian_crossing_physical_facilities_historic",
+          "collision.police_force",
+          "collision.second_road_class",
+          "collision.second_road_number",
+          "vehicle.generic_make_model"
+        ]
+      },
+      {
+        "number": 15,
+        "brier": 0.15997890455627545,
+        "brier_by_fold": [
+          0.16125275082810078,
+          0.15863155084440572
+        ],
+        "n_by_fold": [
+          181,
+          181
+        ],
+        "excluded": [
+          "collision.carriageway_hazards_historic",
+          "collision.first_road_number",
+          "collision.junction_control",
+          "collision.junction_detail",
+          "collision.junction_detail_historic",
+          "collision.local_authority_highway",
+          "collision.pedestrian_crossing",
+          "collision.pedestrian_crossing_human_control_historic",
+          "collision.pedestrian_crossing_physical_facilities_historic",
+          "collision.second_road_class",
+          "collision.second_road_number",
+          "collision.weather_conditions",
+          "vehicle.vehicle_manoeuvre",
+          "vehicle.vehicle_manoeuvre_historic"
+        ]
+      },
+      {
+        "number": 16,
+        "brier": 0.15933507538420622,
+        "brier_by_fold": [
+          0.16055812919684373,
+          0.15804144511600096
+        ],
+        "n_by_fold": [
+          203,
+          203
+        ],
+        "excluded": [
+          "collision.junction_control",
+          "collision.junction_detail",
+          "collision.pedestrian_crossing",
+          "collision.pedestrian_crossing_physical_facilities_historic",
+          "collision.second_road_class",
+          "collision.second_road_number",
+          "collision.special_conditions_at_site",
+          "collision.urban_or_rural_area",
+          "collision.weather_conditions",
+          "vehicle.vehicle_direction_from"
+        ]
+      },
+      {
+        "number": 17,
+        "brier": 0.15988672954820826,
+        "brier_by_fold": [
+          0.1611043125301139,
+          0.15859888580562762
+        ],
+        "n_by_fold": [
+          182,
+          182
+        ],
+        "excluded": [
+          "collision.carriageway_hazards_historic",
+          "collision.junction_control",
+          "collision.junction_detail",
+          "collision.junction_detail_historic",
+          "collision.pedestrian_crossing",
+          "collision.pedestrian_crossing_human_control_historic",
+          "collision.pedestrian_crossing_physical_facilities_historic",
+          "collision.road_surface_conditions",
+          "collision.second_road_number",
+          "collision.time",
+          "collision.trunk_road_flag",
+          "vehicle.vehicle_leaving_carriageway",
+          "collision.coordinates"
+        ]
+      },
+      {
+        "number": 18,
+        "brier": 0.16582185018287027,
+        "brier_by_fold": [
+          0.16705584339862092,
+          0.1645166492520851
+        ],
+        "n_by_fold": [
+          152,
+          152
+        ],
+        "excluded": [
+          "collision.first_road_class",
+          "collision.junction_control",
+          "collision.junction_detail",
+          "collision.junction_detail_historic",
+          "collision.pedestrian_crossing",
+          "collision.pedestrian_crossing_human_control_historic",
+          "collision.pedestrian_crossing_physical_facilities_historic",
+          "collision.road_surface_conditions",
+          "collision.second_road_class",
+          "collision.second_road_number",
+          "collision.special_conditions_at_site",
+          "collision.speed_limit",
+          "vehicle.vehicle_location_restricted_lane_historic",
+          "vehicle.vehicle_manoeuvre",
+          "vehicle.vehicle_manoeuvre_historic",
+          "vehicle.vehicle_type"
+        ]
+      },
+      {
+        "number": 19,
+        "brier": 0.1602222653700661,
+        "brier_by_fold": [
+          0.16148278991811493,
+          0.15888900211351714
+        ],
+        "n_by_fold": [
+          166,
+          166
+        ],
+        "excluded": [
+          "collision.junction_control",
+          "collision.junction_detail",
+          "collision.junction_detail_historic",
+          "collision.pedestrian_crossing",
+          "collision.pedestrian_crossing_human_control_historic",
+          "collision.pedestrian_crossing_physical_facilities_historic",
+          "collision.second_road_class",
+          "collision.second_road_number",
+          "collision.speed_limit",
+          "vehicle.escooter_flag",
+          "vehicle.vehicle_location_restricted_lane",
+          "vehicle.vehicle_manoeuvre"
+        ]
+      },
+      {
+        "number": 20,
+        "brier": 0.15965820528191937,
+        "brier_by_fold": [
+          0.1609701727485027,
+          0.15827053058753063
+        ],
+        "n_by_fold": [
+          176,
+          176
+        ],
+        "excluded": [
+          "collision.junction_control",
+          "collision.junction_detail",
+          "collision.junction_detail_historic",
+          "collision.light_conditions",
+          "collision.pedestrian_crossing",
+          "collision.pedestrian_crossing_human_control_historic",
+          "collision.pedestrian_crossing_physical_facilities_historic",
+          "collision.second_road_class",
+          "collision.trunk_road_flag",
+          "collision.urban_or_rural_area",
+          "collision.weather_conditions",
+          "vehicle.hit_object_in_carriageway",
+          "vehicle.hit_object_off_carriageway",
+          "vehicle.junction_location"
+        ]
+      },
+      {
+        "number": 21,
+        "brier": 0.15945213455665502,
+        "brier_by_fold": [
+          0.1606997754323455,
+          0.1581324984262032
+        ],
+        "n_by_fold": [
+          184,
+          184
+        ],
+        "excluded": [
+          "collision.carriageway_hazards",
+          "collision.carriageway_hazards_historic",
+          "collision.date",
+          "collision.pedestrian_crossing_human_control_historic",
+          "collision.police_force",
+          "collision.road_type",
+          "collision.second_road_class",
+          "collision.special_conditions_at_site",
+          "collision.urban_or_rural_area",
+          "vehicle.vehicle_leaving_carriageway",
+          "vehicle.vehicle_left_hand_drive"
+        ]
+      },
+      {
+        "number": 22,
+        "brier": 0.1596908792095422,
+        "brier_by_fold": [
+          0.160940100095134,
+          0.15836957189454295
+        ],
+        "n_by_fold": [
+          181,
+          181
+        ],
+        "excluded": [
+          "collision.carriageway_hazards",
+          "collision.carriageway_hazards_historic",
+          "collision.first_road_class",
+          "collision.pedestrian_crossing_human_control_historic",
+          "collision.second_road_class",
+          "collision.special_conditions_at_site",
+          "collision.urban_or_rural_area",
+          "vehicle.vehicle_direction_to",
+          "vehicle.vehicle_location_restricted_lane_historic",
+          "collision.coordinates"
+        ]
+      },
+      {
+        "number": 23,
+        "brier": 0.1595388305471206,
+        "brier_by_fold": [
+          0.16084847977953978,
+          0.15815360786085486
+        ],
+        "n_by_fold": [
+          167,
+          167
+        ],
+        "excluded": [
+          "collision.carriageway_hazards_historic",
+          "collision.date",
+          "collision.junction_control",
+          "collision.junction_detail",
+          "collision.junction_detail_historic",
+          "collision.pedestrian_crossing",
+          "collision.pedestrian_crossing_human_control_historic",
+          "collision.pedestrian_crossing_physical_facilities_historic",
+          "collision.second_road_class",
+          "collision.second_road_number",
+          "collision.special_conditions_at_site",
+          "collision.weather_conditions",
+          "vehicle.towing_and_articulation",
+          "vehicle.vehicle_direction_to",
+          "vehicle.vehicle_leaving_carriageway"
+        ]
+      }
+    ],
+    "catboost": [
+      {
+        "number": 0,
+        "brier": 0.1591725447717545,
+        "brier_by_fold": [
+          0.1604232049844349,
+          0.15784971507313772
+        ],
+        "n_by_fold": [
+          222,
+          222
+        ],
+        "params": {
+          "design": "Все",
+          "iterations": 400,
+          "depth": 5,
+          "learning_rate": 0.08,
+          "l2_leaf_reg": 3.0,
+          "bagging_temperature": 1.0
+        }
+      },
+      {
+        "number": 1,
+        "brier": 0.1591773530730926,
+        "brier_by_fold": [
+          0.160423223899196,
+          0.15785958913313516
+        ],
+        "n_by_fold": [
+          222,
+          222
+        ],
+        "params": {
+          "design": "Маска Optuna",
+          "iterations": 400,
+          "depth": 5,
+          "learning_rate": 0.08,
+          "l2_leaf_reg": 3.0,
+          "bagging_temperature": 1.0
+        }
+      },
+      {
+        "number": 2,
+        "brier": 0.16223187176050086,
+        "brier_by_fold": [
+          0.16320949562874723,
+          0.16119783399878038
+        ],
+        "n_by_fold": [
+          110,
+          110
+        ],
+        "params": {
+          "design": "MI",
+          "iterations": 400,
+          "depth": 5,
+          "learning_rate": 0.08,
+          "l2_leaf_reg": 3.0,
+          "bagging_temperature": 1.0
+        }
+      },
+      {
+        "number": 3,
+        "brier": 0.15943013764367941,
+        "brier_by_fold": [
+          0.16056020252313472,
+          0.15823486224533329
+        ],
+        "n_by_fold": [
+          165,
+          165
+        ],
+        "params": {
+          "design": "L1",
+          "iterations": 400,
+          "depth": 5,
+          "learning_rate": 0.08,
+          "l2_leaf_reg": 3.0,
+          "bagging_temperature": 1.0
+        }
+      },
+      {
+        "number": 4,
+        "brier": 0.161971654358984,
+        "brier_by_fold": [
+          0.163326800244281,
+          0.1605383096304528
+        ],
+        "n_by_fold": [
+          31,
+          29
+        ],
+        "params": {
+          "design": "Шумовые признаки",
+          "iterations": 400,
+          "depth": 5,
+          "learning_rate": 0.08,
+          "l2_leaf_reg": 3.0,
+          "bagging_temperature": 1.0
+        }
+      },
+      {
+        "number": 5,
+        "brier": 0.15929574884995717,
+        "brier_by_fold": [
+          0.16060589953183582,
+          0.15790999577803555
+        ],
+        "n_by_fold": [
+          216,
+          217
+        ],
+        "params": {
+          "design": "Корреляция",
+          "iterations": 400,
+          "depth": 5,
+          "learning_rate": 0.08,
+          "l2_leaf_reg": 3.0,
+          "bagging_temperature": 1.0
+        }
+      },
+      {
+        "number": 6,
+        "brier": 0.15846690637755378,
+        "brier_by_fold": [
+          0.1598716446509278,
+          0.1569811075267051
+        ],
+        "n_by_fold": [
+          222,
+          222
+        ],
+        "params": {
+          "design": "Маска Optuna",
+          "iterations": 250,
+          "depth": 8,
+          "learning_rate": 0.08205992271366398,
+          "l2_leaf_reg": 10.683058317256487,
+          "bagging_temperature": 0.041168988591604894
+        }
+      },
+      {
+        "number": 7,
+        "brier": 0.15869019856306693,
+        "brier_by_fold": [
+          0.16001211264518966,
+          0.1572920032825887
+        ],
+        "n_by_fold": [
+          222,
+          222
+        ],
+        "params": {
+          "design": "Все",
+          "iterations": 500,
+          "depth": 6,
+          "learning_rate": 0.04884773930529411,
+          "l2_leaf_reg": 8.181549382033515,
+          "bagging_temperature": 0.27898772130408367
+        }
+      },
+      {
+        "number": 8,
+        "brier": 0.16000597197161404,
+        "brier_by_fold": [
+          0.16138522756680282,
+          0.15854712627971443
+        ],
+        "n_by_fold": [
+          222,
+          222
+        ],
+        "params": {
+          "design": "Маска Optuna",
+          "iterations": 250,
+          "depth": 7,
+          "learning_rate": 0.08264511513447612,
+          "l2_leaf_reg": 3.6874214788770523,
+          "bagging_temperature": 1.9343667541022174
+        }
+      },
+      {
+        "number": 9,
+        "brier": 0.15958240324407047,
+        "brier_by_fold": [
+          0.16090533310465355,
+          0.15818313356952343
+        ],
+        "n_by_fold": [
+          222,
+          222
+        ],
+        "params": {
+          "design": "Маска Optuna",
+          "iterations": 250,
+          "depth": 8,
+          "learning_rate": 0.03861490254697491,
+          "l2_leaf_reg": 3.6969408859246213,
+          "bagging_temperature": 0.041758154140680036
+        }
+      },
+      {
+        "number": 10,
+        "brier": 0.15888629390294715,
+        "brier_by_fold": [
+          0.16015914574741902,
+          0.15753999200197127
+        ],
+        "n_by_fold": [
+          222,
+          222
+        ],
+        "params": {
+          "design": "Маска Optuna",
+          "iterations": 250,
+          "depth": 5,
+          "learning_rate": 0.1463621797461804,
+          "l2_leaf_reg": 21.703829968412652,
+          "bagging_temperature": 0.6484163709713568
+        }
+      },
+      {
+        "number": 11,
+        "brier": 0.16004144544705287,
+        "brier_by_fold": [
+          0.16126396897369974,
+          0.15874837606504996
+        ],
+        "n_by_fold": [
+          222,
+          222
+        ],
+        "params": {
+          "design": "Все",
+          "iterations": 400,
+          "depth": 5,
+          "learning_rate": 0.03711826391973099,
+          "l2_leaf_reg": 5.773956887796859,
+          "bagging_temperature": 0.3243420836480018
+        }
+      },
+      {
+        "number": 12,
+        "brier": 0.15850490144102772,
+        "brier_by_fold": [
+          0.15983402536649186,
+          0.15709908027240044
+        ],
+        "n_by_fold": [
+          222,
+          222
+        ],
+        "params": {
+          "design": "Все",
+          "iterations": 350,
+          "depth": 7,
+          "learning_rate": 0.07357347214069443,
+          "l2_leaf_reg": 10.453803631802831,
+          "bagging_temperature": 0.4191505464908353
+        }
+      },
+      {
+        "number": 13,
+        "brier": 0.15864538732436612,
+        "brier_by_fold": [
+          0.15992837293551865,
+          0.15728836688658213
+        ],
+        "n_by_fold": [
+          222,
+          222
+        ],
+        "params": {
+          "design": "Все",
+          "iterations": 250,
+          "depth": 8,
+          "learning_rate": 0.06953848746792539,
+          "l2_leaf_reg": 12.3717149337349,
+          "bagging_temperature": 0.008705366914903992
+        }
+      },
+      {
+        "number": 14,
+        "brier": 0.15888939484559123,
+        "brier_by_fold": [
+          0.16027497412058336,
+          0.15742386056524563
+        ],
+        "n_by_fold": [
+          222,
+          222
+        ],
+        "params": {
+          "design": "Все",
+          "iterations": 350,
+          "depth": 8,
+          "learning_rate": 0.0759473774586961,
+          "l2_leaf_reg": 16.361571456782258,
+          "bagging_temperature": 1.2902919163484268
+        }
+      },
+      {
+        "number": 15,
+        "brier": 0.1582428449838436,
+        "brier_by_fold": [
+          0.15959201015767224,
+          0.15681582608439765
+        ],
+        "n_by_fold": [
+          222,
+          222
+        ],
+        "params": {
+          "design": "Маска Optuna",
+          "iterations": 350,
+          "depth": 7,
+          "learning_rate": 0.09377059055958276,
+          "l2_leaf_reg": 13.289601018513828,
+          "bagging_temperature": 0.1430419662562445
+        }
+      },
+      {
+        "number": 16,
+        "brier": 0.15813816589300017,
+        "brier_by_fold": [
+          0.15939528007500253,
+          0.15680850979804775
+        ],
+        "n_by_fold": [
+          222,
+          222
+        ],
+        "params": {
+          "design": "Маска Optuna",
+          "iterations": 350,
+          "depth": 8,
+          "learning_rate": 0.10531676076755869,
+          "l2_leaf_reg": 7.776282633485677,
+          "bagging_temperature": 0.03816469102603822
+        }
+      },
+      {
+        "number": 17,
+        "brier": 0.15834247193932613,
+        "brier_by_fold": [
+          0.1597388440381386,
+          0.15686552203406756
+        ],
+        "n_by_fold": [
+          222,
+          222
+        ],
+        "params": {
+          "design": "Маска Optuna",
+          "iterations": 450,
+          "depth": 7,
+          "learning_rate": 0.1414376498061931,
+          "l2_leaf_reg": 13.315259710846467,
+          "bagging_temperature": 0.1309013181390368
+        }
+      },
+      {
+        "number": 18,
+        "brier": 0.15837848825082504,
+        "brier_by_fold": [
+          0.15965925287501348,
+          0.15702381696230364
+        ],
+        "n_by_fold": [
+          222,
+          222
+        ],
+        "params": {
+          "design": "Все",
+          "iterations": 250,
+          "depth": 8,
+          "learning_rate": 0.10711228965722852,
+          "l2_leaf_reg": 6.150275373958338,
+          "bagging_temperature": 0.17441013471907296
+        }
+      },
+      {
+        "number": 19,
+        "brier": 0.15859731997008403,
+        "brier_by_fold": [
+          0.1600766969728276,
+          0.15703257535373003
+        ],
+        "n_by_fold": [
+          222,
+          222
+        ],
+        "params": {
+          "design": "Маска Optuna",
+          "iterations": 500,
+          "depth": 8,
+          "learning_rate": 0.12425791293537988,
+          "l2_leaf_reg": 7.28390379776073,
+          "bagging_temperature": 0.7933858011730968
+        }
+      },
+      {
+        "number": 20,
+        "brier": 0.1622220290972919,
+        "brier_by_fold": [
+          0.16393271507222731,
+          0.16041262779891538
+        ],
+        "n_by_fold": [
+          31,
+          29
+        ],
+        "params": {
+          "design": "Шумовые признаки",
+          "iterations": 300,
+          "depth": 8,
+          "learning_rate": 0.1107923299636536,
+          "l2_leaf_reg": 2.982167765017189,
+          "bagging_temperature": 0.034574095873499654
+        }
+      },
+      {
+        "number": 21,
+        "brier": 0.15808954189960286,
+        "brier_by_fold": [
+          0.15942613043473738,
+          0.15667582537517832
+        ],
+        "n_by_fold": [
+          222,
+          222
+        ],
+        "params": {
+          "design": "Маска Optuna",
+          "iterations": 350,
+          "depth": 7,
+          "learning_rate": 0.11135821455165337,
+          "l2_leaf_reg": 15.34859123866561,
+          "bagging_temperature": 0.02283890828585816
+        }
+      },
+      {
+        "number": 22,
+        "brier": 0.15855235448976798,
+        "brier_by_fold": [
+          0.15980322174513245,
+          0.1572293058010462
+        ],
+        "n_by_fold": [
+          222,
+          222
+        ],
+        "params": {
+          "design": "Маска Optuna",
+          "iterations": 250,
+          "depth": 6,
+          "learning_rate": 0.11105592366984364,
+          "l2_leaf_reg": 21.148962024628332,
+          "bagging_temperature": 0.18269588179632867
+        }
+      },
+      {
+        "number": 23,
+        "brier": 0.15861621515402696,
+        "brier_by_fold": [
+          0.1600526849529299,
+          0.15709685370645812
+        ],
+        "n_by_fold": [
+          222,
+          222
+        ],
+        "params": {
+          "design": "Маска Optuna",
+          "iterations": 300,
+          "depth": 8,
+          "learning_rate": 0.11294460213645444,
+          "l2_leaf_reg": 9.362756714422325,
+          "bagging_temperature": 0.6941235475434616
+        }
+      },
+      {
+        "number": 24,
+        "brier": 0.1618506885946033,
+        "brier_by_fold": [
+          0.16338710091007494,
+          0.16022561743649028
+        ],
+        "n_by_fold": [
+          31,
+          29
+        ],
+        "params": {
+          "design": "Шумовые признаки",
+          "iterations": 400,
+          "depth": 7,
+          "learning_rate": 0.09679422912778922,
+          "l2_leaf_reg": 13.224203451728194,
+          "bagging_temperature": 0.3632318112168942
+        }
+      },
+      {
+        "number": 25,
+        "brier": 0.15830477826109668,
+        "brier_by_fold": [
+          0.1596921525826154,
+          0.1568373453508661
+        ],
+        "n_by_fold": [
+          222,
+          222
+        ],
+        "params": {
+          "design": "Маска Optuna",
+          "iterations": 350,
+          "depth": 7,
+          "learning_rate": 0.0935551500768029,
+          "l2_leaf_reg": 6.65189376983723,
+          "bagging_temperature": 0.4449056777981485
+        }
+      },
+      {
+        "number": 26,
+        "brier": 0.15840946470408823,
+        "brier_by_fold": [
+          0.15982237822610326,
+          0.15691501885097123
+        ],
+        "n_by_fold": [
+          222,
+          222
+        ],
+        "params": {
+          "design": "Маска Optuna",
+          "iterations": 300,
+          "depth": 7,
+          "learning_rate": 0.07813434812364993,
+          "l2_leaf_reg": 17.964316609590096,
+          "bagging_temperature": 0.26671162928844055
+        }
+      },
+      {
+        "number": 27,
+        "brier": 0.15850666879975478,
+        "brier_by_fold": [
+          0.15988951906337823,
+          0.1570440210086808
+        ],
+        "n_by_fold": [
+          222,
+          222
+        ],
+        "params": {
+          "design": "Маска Optuna",
+          "iterations": 300,
+          "depth": 8,
+          "learning_rate": 0.14161345268948825,
+          "l2_leaf_reg": 4.257453078807158,
+          "bagging_temperature": 0.4267375230460323
+        }
+      },
+      {
+        "number": 28,
+        "brier": 0.15816523441413444,
+        "brier_by_fold": [
+          0.15947811990226624,
+          0.1567765887236623
+        ],
+        "n_by_fold": [
+          222,
+          222
+        ],
+        "params": {
+          "design": "Маска Optuna",
+          "iterations": 450,
+          "depth": 7,
+          "learning_rate": 0.07063063261270147,
+          "l2_leaf_reg": 17.22818856382546,
+          "bagging_temperature": 0.3648913191940075
+        }
+      },
+      {
+        "number": 29,
+        "brier": 0.1584536035152531,
+        "brier_by_fold": [
+          0.1599000315509189,
+          0.1569237091897673
+        ],
+        "n_by_fold": [
+          222,
+          222
+        ],
+        "params": {
+          "design": "Маска Optuna",
+          "iterations": 350,
+          "depth": 8,
+          "learning_rate": 0.12623982396967173,
+          "l2_leaf_reg": 9.778747183415023,
+          "bagging_temperature": 0.2210628132867427
+        }
+      },
+      {
+        "number": 30,
+        "brier": 0.15810648103905908,
+        "brier_by_fold": [
+          0.1594071755086703,
+          0.15673072985117983
+        ],
+        "n_by_fold": [
+          222,
+          222
+        ],
+        "params": {
+          "design": "Маска Optuna",
+          "iterations": 550,
+          "depth": 7,
+          "learning_rate": 0.06505854809290672,
+          "l2_leaf_reg": 13.672053257369683,
+          "bagging_temperature": 0.2670002688671085
+        }
+      },
+      {
+        "number": 31,
+        "brier": 0.15809367962505422,
+        "brier_by_fold": [
+          0.15945365735239617,
+          0.15665522423249834
+        ],
+        "n_by_fold": [
+          222,
+          222
+        ],
+        "params": {
+          "design": "Маска Optuna",
+          "iterations": 550,
+          "depth": 6,
+          "learning_rate": 0.08437714451662343,
+          "l2_leaf_reg": 17.72034422013886,
+          "bagging_temperature": 0.09838579537020758
+        }
+      }
+    ]
+  },
+  "audit": {
+    "ablation": {
+      "Время": [
+        0.16043877805289364,
+        0.15804792179600918
+      ],
+      "Карта": [
+        0.16133937324138573,
+        0.15853204652408232
+      ],
+      "История ДТП": [
+        0.1605206092607617,
+        0.15786372030572407
+      ],
+      "Перекрёстки и переходы": [
+        0.1604795595977148,
+        0.1578969328143746
+      ],
+      "Условия на месте": [
+        0.1606835749830108,
+        0.15816571932881565
+      ],
+      "Тип и буксировка ТС": [
+        0.16038841109143195,
+        0.15791186256257428
+      ],
+      "Взаимодействия": [
+        0.1608724211701963,
+        0.15820679426522977
+      ],
+      "Движение и удар": [
+        0.1644252236786902,
+        0.16201370374049526
+      ],
+      "Марка и руль": [
+        0.16056621540981636,
+        0.1580973801413362
+      ]
+    },
+    "methods": {
+      "Все": [
+        0.16042328105565345,
+        0.15787857127283797
+      ],
+      "Без дубликатов": [
+        0.16040434939154727,
+        0.15789775210144608
+      ],
+      "Корреляция": [
+        0.16060608178256433,
+        0.15788688519014726
+      ],
+      "MI": [
+        0.16320941296219346,
+        0.1611978225176099
+      ],
+      "L1": [
+        0.1605601752234917,
+        0.1582348466512716
+      ],
+      "Шумовые признаки": [
+        0.1633274511031202,
+        0.1605403814600768
+      ]
+    },
+    "permutation": [
+      {
+        "collision.carriageway_hazards": [
+          9.553275006457529e-06,
+          -4.955953998181384e-05,
+          3.161542412954965e-05
+        ],
+        "collision.carriageway_hazards_historic": [
+          2.952160533423176e-05,
+          -1.2479517579516708e-05,
+          -2.3776642083361832e-05
+        ],
+        "collision.date": [
+          1.293585822245702e-05,
+          0.00030446413591256327,
+          0.00026312351098428666
+        ],
+        "collision.first_road_class": [
+          0.000124650322055192,
+          5.026894294982154e-05,
+          -7.12018595061259e-05
+        ],
+        "collision.first_road_number": [
+          3.211011854822865e-05,
+          0.0002577186891126737,
+          0.00015699638485239253
+        ],
+        "collision.junction_control": [
+          -1.7673587918182188e-05,
+          -1.7999245827654553e-05,
+          -1.2212333295458233e-05
+        ],
+        "collision.junction_detail": [
+          1.976878033216334e-06,
+          1.5702637686659804e-05,
+          -2.2500608363312802e-05
+        ],
+        "collision.junction_detail_historic": [
+          -0.00024362464742413992,
+          -0.00011017121728357226,
+          5.760984637853683e-05
+        ],
+        "collision.light_conditions": [
+          7.421658462736236e-05,
+          -0.00011237568465005676,
+          0.00023188643934260456
+        ],
+        "collision.local_authority_highway": [
+          -0.00017394755230190628,
+          0.00022999861215991513,
+          -0.0001373398963238348
+        ],
+        "collision.local_authority_ons_district": [
+          0.0015154501134893306,
+          0.0013282407161008536,
+          0.0005986782055392714
+        ],
+        "collision.lsoa_of_accident_location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "collision.pedestrian_crossing": [
+          -2.8784989092422997e-05,
+          -5.7586842751589096e-06,
+          1.656285874973573e-05
+        ],
+        "collision.pedestrian_crossing_human_control_historic": [
+          -4.864656474090623e-06,
+          6.1040320845917595e-06,
+          7.316991697620123e-06
+        ],
+        "collision.pedestrian_crossing_physical_facilities_historic": [
+          -4.03709761243598e-05,
+          -6.276626632883975e-07,
+          1.4054904657195832e-05
+        ],
+        "collision.police_force": [
+          0.00018031891962377866,
+          0.00016629843116469645,
+          0.0003208376025415627
+        ],
+        "collision.road_surface_conditions": [
+          -0.0002011568542579778,
+          0.000135177608116821,
+          0.000501243196068174
+        ],
+        "collision.road_type": [
+          -0.00010074757922071131,
+          -0.0002570893138537922,
+          -0.00011813066096547087
+        ],
+        "collision.second_road_class": [
+          -2.557128403921083e-05,
+          1.9088767737873713e-06,
+          -0.00011767911957155652
+        ],
+        "collision.second_road_number": [
+          6.942632541501181e-06,
+          2.4898771033843303e-07,
+          -0.0001243216864146579
+        ],
+        "collision.special_conditions_at_site": [
+          1.0714967931313435e-05,
+          -1.0159746547361292e-05,
+          5.9730424070481014e-05
+        ],
+        "collision.speed_limit": [
+          0.0015906678653335171,
+          0.0012888944931720159,
+          0.0019679936023867806
+        ],
+        "collision.time": [
+          0.0004168748735304262,
+          0.00036536683654422863,
+          0.0010663703615917397
+        ],
+        "collision.trunk_road_flag": [
+          2.31452159628609e-05,
+          -3.47054521631085e-05,
+          -2.2355775617294293e-05
+        ],
+        "collision.urban_or_rural_area": [
+          2.698972374204356e-07,
+          3.846742516150359e-05,
+          2.204473389474937e-05
+        ],
+        "collision.weather_conditions": [
+          0.0002976784329725146,
+          0.0007880945198568967,
+          0.00041868841389802736
+        ],
+        "vehicle.escooter_flag": [
+          -0.00011639842570554393,
+          -8.501226621993041e-05,
+          -7.15648070712116e-06
+        ],
+        "vehicle.first_point_of_impact": [
+          0.004380452810139185,
+          0.004488083832432488,
+          0.0026170779278238965
+        ],
+        "vehicle.generic_make_model": [
+          -0.00018897307352522263,
+          -9.772670422358853e-05,
+          1.7301500268684933e-05
+        ],
+        "vehicle.hit_object_in_carriageway": [
+          0.000273271553606097,
+          0.000136956438577307,
+          0.00010196816975538425
+        ],
+        "vehicle.hit_object_off_carriageway": [
+          0.0004580880921188357,
+          0.0006969029924911718,
+          0.0002557542767100962
+        ],
+        "vehicle.junction_location": [
+          -5.936028483449762e-06,
+          -3.283831847250562e-05,
+          6.637467618653137e-05
+        ],
+        "vehicle.skidding_and_overturning": [
+          0.0003250792046951001,
+          0.00041245069359205355,
+          8.941543152193865e-05
+        ],
+        "vehicle.towing_and_articulation": [
+          1.1104198312655855e-05,
+          3.870806039030228e-06,
+          4.735167240960125e-05
+        ],
+        "vehicle.vehicle_direction_from": [
+          0.00021554123005837478,
+          0.00045008966850446086,
+          -0.00020576274288663932
+        ],
+        "vehicle.vehicle_direction_to": [
+          4.266136515412855e-05,
+          -8.622206660194309e-05,
+          -2.913578585955756e-05
+        ],
+        "vehicle.vehicle_leaving_carriageway": [
+          0.0004982381539319902,
+          0.00014058227727434258,
+          0.0002887182298694224
+        ],
+        "vehicle.vehicle_left_hand_drive": [
+          -1.8821832842103037e-05,
+          0.00011949289450602363,
+          -8.06875677488994e-05
+        ],
+        "vehicle.vehicle_location_restricted_lane": [
+          6.193920716301982e-05,
+          4.9043707382873114e-05,
+          4.088609142913202e-05
+        ],
+        "vehicle.vehicle_location_restricted_lane_historic": [
+          1.449391152300028e-05,
+          2.1797470166950994e-05,
+          6.973003824073398e-06
+        ],
+        "vehicle.vehicle_manoeuvre": [
+          0.0018325772976459098,
+          0.0016074710852295726,
+          0.002517527955468113
+        ],
+        "vehicle.vehicle_manoeuvre_historic": [
+          -6.738698667990706e-06,
+          1.5637031380494326e-05,
+          5.24736131650716e-05
+        ],
+        "vehicle.vehicle_type": [
+          0.014490241488574113,
+          0.017790686468209527,
+          0.01674326887864991
+        ],
+        "collision.coordinates": [
+          0.00260316871722141,
+          0.0017187854478702969,
+          0.0022504945296597245
+        ],
+        "Условия на месте": [
+          0.0001875266524631325,
+          0.0007384317930749784,
+          0.0012483093918765342
+        ],
+        "Дата и время": [
+          0.0006634740584841314,
+          0.0009598598744110787,
+          0.0015301506977105361
+        ],
+        "Дорога": [
+          0.00209991272284471,
+          0.0016799290709330617,
+          0.002138689542619615
+        ],
+        "Перекрёстки и переходы": [
+          -0.0002873469808124529,
+          -7.118923837381996e-05,
+          -0.00022074548228939728
+        ],
+        "Территория": [
+          0.0019828398811598813,
+          0.0019278235573018943,
+          0.0011492404922901767
+        ],
+        "Виды и буксировка ТС": [
+          0.014555823934592843,
+          0.017740973931717918,
+          0.016876271516212238
+        ],
+        "Обстоятельства движения": [
+          0.011737051129487253,
+          0.01048158457433121,
+          0.008606439778935188
+        ],
+        "Марка и руль": [
+          -0.00021102392980310025,
+          2.3064522816584887e-05,
+          -7.094457578513125e-05
+        ],
+        "Координаты": [
+          0.00260316871722141,
+          0.0017187854478702969,
+          0.0022504945296597245
+        ]
+      },
+      {
+        "collision.carriageway_hazards": [
+          -1.5341707598759413e-08,
+          -4.676218881244365e-05,
+          -5.271182786276141e-05
+        ],
+        "collision.carriageway_hazards_historic": [
+          1.4389391749497493e-05,
+          -5.518810693633247e-06,
+          2.8590196695099657e-06
+        ],
+        "collision.date": [
+          0.00033999484133565017,
+          0.0002949488726503857,
+          0.0002585206882524116
+        ],
+        "collision.first_road_class": [
+          0.00013750774421331102,
+          0.00017319955806921472,
+          0.00014416123352037347
+        ],
+        "collision.first_road_number": [
+          0.0001854443005638029,
+          0.000291213428902648,
+          3.324941856142072e-05
+        ],
+        "collision.junction_control": [
+          -1.0413337808323764e-05,
+          -6.9650056209735745e-06,
+          -6.493405089874615e-06
+        ],
+        "collision.junction_detail": [
+          -2.688912689841061e-06,
+          1.0567191487981242e-05,
+          -4.335160784085801e-05
+        ],
+        "collision.junction_detail_historic": [
+          0.00017619061513773904,
+          -0.00024376325850092306,
+          -4.6375100368478694e-05
+        ],
+        "collision.light_conditions": [
+          0.00021901372971802613,
+          4.7638108342101804e-05,
+          -6.816317484034662e-05
+        ],
+        "collision.local_authority_highway": [
+          0.0002058367586738885,
+          0.0001689110173259123,
+          0.00020127545339346242
+        ],
+        "collision.local_authority_ons_district": [
+          0.0002962383483286757,
+          0.00015972235499611687,
+          7.816490715939484e-05
+        ],
+        "collision.lsoa_of_accident_location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "collision.pedestrian_crossing": [
+          -1.246293457110581e-05,
+          -3.0265736738199767e-06,
+          1.4644659533380455e-05
+        ],
+        "collision.pedestrian_crossing_human_control_historic": [
+          2.109184406073883e-05,
+          -1.9459433957369487e-05,
+          2.552425435570216e-05
+        ],
+        "collision.pedestrian_crossing_physical_facilities_historic": [
+          -9.58633590167346e-06,
+          3.296579506262276e-06,
+          1.3792049516569982e-05
+        ],
+        "collision.police_force": [
+          0.0007465962000623161,
+          0.0005011536828167795,
+          0.0006933485466574796
+        ],
+        "collision.road_surface_conditions": [
+          0.00035474769228327485,
+          0.00037496224148367285,
+          0.00037599078579092504
+        ],
+        "collision.road_type": [
+          -6.355665894181017e-05,
+          -0.00012443432447623026,
+          -0.00013788331439448798
+        ],
+        "collision.second_road_class": [
+          -3.735202946875127e-05,
+          -6.494347158991776e-05,
+          -4.0682420458570956e-05
+        ],
+        "collision.second_road_number": [
+          6.752086867173324e-05,
+          -6.152274088744303e-05,
+          -4.653591355058273e-05
+        ],
+        "collision.special_conditions_at_site": [
+          -1.2214513724156939e-05,
+          -4.032627197933514e-05,
+          -4.486359942526552e-05
+        ],
+        "collision.speed_limit": [
+          0.003212230087735357,
+          0.001386462935188515,
+          0.0017514852252323854
+        ],
+        "collision.time": [
+          0.0013085391424006165,
+          0.0002869664777516434,
+          -0.00018687848741552604
+        ],
+        "collision.trunk_road_flag": [
+          2.7189607625904832e-05,
+          -9.344096150942782e-06,
+          6.138565203339663e-05
+        ],
+        "collision.urban_or_rural_area": [
+          1.9669759021845312e-06,
+          -8.479051048931874e-05,
+          -2.0398360718154596e-05
+        ],
+        "collision.weather_conditions": [
+          0.0005310398938787875,
+          0.00031220647946603175,
+          0.0007558640504652381
+        ],
+        "vehicle.escooter_flag": [
+          3.9109848748442033e-07,
+          6.548791366209339e-05,
+          -1.3359341527435786e-05
+        ],
+        "vehicle.first_point_of_impact": [
+          0.004404822588665841,
+          0.004487382713410343,
+          0.005219562384782828
+        ],
+        "vehicle.generic_make_model": [
+          0.0006270006634207792,
+          0.0004948132136695649,
+          0.0006411381109203695
+        ],
+        "vehicle.hit_object_in_carriageway": [
+          2.6317041703971533e-05,
+          7.294400913790411e-05,
+          3.956036384630823e-05
+        ],
+        "vehicle.hit_object_off_carriageway": [
+          0.0007263741154424908,
+          0.0010487671038190427,
+          0.0006073209436363858
+        ],
+        "vehicle.junction_location": [
+          5.572374642132116e-06,
+          0.00038860674829382935,
+          0.0003692353679345117
+        ],
+        "vehicle.skidding_and_overturning": [
+          0.0014427233807561834,
+          0.0020136456029611616,
+          0.0014780823959428258
+        ],
+        "vehicle.towing_and_articulation": [
+          2.254604657550563e-05,
+          6.346084701316923e-05,
+          -5.846232671580243e-07
+        ],
+        "vehicle.vehicle_direction_from": [
+          0.00012202264057611933,
+          0.0004878262069970274,
+          0.00045187487124015435
+        ],
+        "vehicle.vehicle_direction_to": [
+          -4.0938374766236185e-05,
+          0.00020710819324401553,
+          0.00014456274274821101
+        ],
+        "vehicle.vehicle_leaving_carriageway": [
+          0.0013471897785779785,
+          0.0012625362385478567,
+          0.0009943104787373813
+        ],
+        "vehicle.vehicle_left_hand_drive": [
+          3.3881254721729315e-05,
+          3.305835255032474e-05,
+          8.77433369085856e-05
+        ],
+        "vehicle.vehicle_location_restricted_lane": [
+          1.550207146069904e-05,
+          3.6927261182900795e-05,
+          4.2245339162222395e-05
+        ],
+        "vehicle.vehicle_location_restricted_lane_historic": [
+          4.263969845264004e-07,
+          2.2558646284309702e-08,
+          2.03281944413658e-06
+        ],
+        "vehicle.vehicle_manoeuvre": [
+          0.0021456981610991355,
+          0.0013976590939606126,
+          0.0008564101145343561
+        ],
+        "vehicle.vehicle_manoeuvre_historic": [
+          4.0634001433337286e-05,
+          1.3980525577605984e-05,
+          7.231473567417823e-05
+        ],
+        "vehicle.vehicle_type": [
+          0.01561298870728925,
+          0.01796447644455118,
+          0.020324573653004524
+        ],
+        "collision.coordinates": [
+          0.002520519469080662,
+          0.0025776912091786397,
+          0.0013997288105197514
+        ],
+        "Условия на месте": [
+          0.0011579269080337073,
+          0.000673431723460044,
+          0.0009946364602948787
+        ],
+        "Дата и время": [
+          0.0016391913215146048,
+          0.0005164711991536008,
+          -1.6013632141154144e-05
+        ],
+        "Дорога": [
+          0.003798948194135787,
+          0.0019582430596734035,
+          0.0020933880155168394
+        ],
+        "Перекрёстки и переходы": [
+          0.00025850614952718787,
+          -0.00031655602561131424,
+          -8.870065406468841e-05
+        ],
+        "Территория": [
+          0.0017987248978102999,
+          0.0013498465503210266,
+          0.001551594611373136
+        ],
+        "Виды и буксировка ТС": [
+          0.015607280051147615,
+          0.018099418145516716,
+          0.020327900200075716
+        ],
+        "Обстоятельства движения": [
+          0.015103219198952467,
+          0.01609697930904011,
+          0.014357200218927557
+        ],
+        "Марка и руль": [
+          0.0006621216794325813,
+          0.0005279556910646743,
+          0.0007326966831002757
+        ],
+        "Координаты": [
+          0.002520519469080662,
+          0.0025776912091786397,
+          0.0013997288105197514
+        ]
+      }
+    ],
+    "counts": [
+      {
+        "Все": 222,
+        "Без дубликатов": 221,
+        "Корреляция": 216,
+        "MI": 110,
+        "L1": 165,
+        "Шумовые признаки": 31
+      },
+      {
+        "Все": 222,
+        "Без дубликатов": 221,
+        "Корреляция": 217,
+        "MI": 110,
+        "L1": 165,
+        "Шумовые признаки": 29
+      }
+    ]
+  },
+  "ci": {
+    "Архив, 35 + типы ТС": [
+      -0.009393854945835065,
+      -0.008390767699816379
+    ],
+    "Архив, типы ТС + условия": [
+      -0.009024341854655938,
+      -0.008018033549941284
+    ],
+    "Логит EDA": [
+      -0.018943863174766182,
+      -0.017244589544981936
+    ],
+    "CatBoost, все поля": [
+      -0.001358001482273585,
+      -0.000999735869024525
+    ],
+    "CatBoost, 35 + типы": [
+      -0.009381427561923174,
+      -0.008367453833909513
+    ]
+  },
+  "subgroups": {
+    "Велосипед упомянут": {
+      "n": 15042,
+      "winner": 0.17677613836940867,
+      "types_reference": 0.18177708852152707
+    },
+    "Мотоцикл упомянут": {
+      "n": 16736,
+      "winner": 0.18109451629203163,
+      "types_reference": 0.19519346078072458
+    },
+    "Световой день": {
+      "n": 71550,
+      "winner": 0.15968523590820552,
+      "types_reference": 0.16779185731466673
+    },
+    "Темнота": {
+      "n": 29371,
+      "winner": 0.17712771593960147,
+      "types_reference": 0.18792675376258988
+    }
+  },
+  "coverage": {
+    "Тип ТС из восьми групп": {
+      "2021": 0.9970718292164176,
+      "2022": 0.996641636164673,
+      "2023": 0.9965086612058547,
+      "2024": 0.9962844432114301
+    },
+    "Освещение": {
+      "2021": 0.999891182842502,
+      "2022": 0.999990566393721,
+      "2023": 1.0,
+      "2024": 0.9999405510913829
+    },
+    "Манёвр": {
+      "2021": 0.9174176699278839,
+      "2022": 0.912814610769405,
+      "2023": 0.9016957931285848,
+      "2024": 0.9000564764631863
+    },
+    "Марка и модель": {
+      "2021": 0.8582903835310178,
+      "2022": 0.8740047545375647,
+      "2023": 0.8753476951409005,
+      "2024": 0.845234674566766
+    },
+    "Территория полиции по архиву": {
+      "2021": 0.9844589314155133,
+      "2022": 0.9817837062752349,
+      "2023": 0.9787546279422202,
+      "2024": 0.980352135702042
+    },
+    "Переход найден в архиве": {
+      "2021": 0.1349728451729698,
+      "2022": 0.1281932757254443,
+      "2023": 0.12299295977287114,
+      "2024": 0.12604159441972912
+    }
+  },
+  "groups": {
+    "Время": 12,
+    "Карта": 16,
+    "История ДТП": 10,
+    "Перекрёстки и переходы": 5,
+    "Условия на месте": 5,
+    "Тип и буксировка ТС": 22,
+    "Взаимодействия": 20,
+    "Движение и удар": 104,
+    "Марка и руль": 28
+  },
+  "units": {
+    "collision.carriageway_hazards": [
+      "collision.carriageway_hazards"
+    ],
+    "collision.carriageway_hazards_historic": [
+      "collision.carriageway_hazards_historic"
+    ],
+    "collision.date": [
+      "collision.date"
+    ],
+    "collision.first_road_class": [
+      "collision.first_road_class"
+    ],
+    "collision.first_road_number": [
+      "collision.first_road_number"
+    ],
+    "collision.junction_control": [
+      "collision.junction_control"
+    ],
+    "collision.junction_detail": [
+      "collision.junction_detail"
+    ],
+    "collision.junction_detail_historic": [
+      "collision.junction_detail_historic"
+    ],
+    "collision.light_conditions": [
+      "collision.light_conditions"
+    ],
+    "collision.local_authority_highway": [
+      "collision.local_authority_highway"
+    ],
+    "collision.local_authority_ons_district": [
+      "collision.local_authority_ons_district"
+    ],
+    "collision.lsoa_of_accident_location": [
+      "collision.lsoa_of_accident_location"
+    ],
+    "collision.pedestrian_crossing": [
+      "collision.pedestrian_crossing"
+    ],
+    "collision.pedestrian_crossing_human_control_historic": [
+      "collision.pedestrian_crossing_human_control_historic"
+    ],
+    "collision.pedestrian_crossing_physical_facilities_historic": [
+      "collision.pedestrian_crossing_physical_facilities_historic"
+    ],
+    "collision.police_force": [
+      "collision.police_force"
+    ],
+    "collision.road_surface_conditions": [
+      "collision.road_surface_conditions"
+    ],
+    "collision.road_type": [
+      "collision.road_type"
+    ],
+    "collision.second_road_class": [
+      "collision.second_road_class"
+    ],
+    "collision.second_road_number": [
+      "collision.second_road_number"
+    ],
+    "collision.special_conditions_at_site": [
+      "collision.special_conditions_at_site"
+    ],
+    "collision.speed_limit": [
+      "collision.speed_limit"
+    ],
+    "collision.time": [
+      "collision.time"
+    ],
+    "collision.trunk_road_flag": [
+      "collision.trunk_road_flag"
+    ],
+    "collision.urban_or_rural_area": [
+      "collision.urban_or_rural_area"
+    ],
+    "collision.weather_conditions": [
+      "collision.weather_conditions"
+    ],
+    "vehicle.escooter_flag": [
+      "vehicle.escooter_flag"
+    ],
+    "vehicle.first_point_of_impact": [
+      "vehicle.first_point_of_impact"
+    ],
+    "vehicle.generic_make_model": [
+      "vehicle.generic_make_model"
+    ],
+    "vehicle.hit_object_in_carriageway": [
+      "vehicle.hit_object_in_carriageway"
+    ],
+    "vehicle.hit_object_off_carriageway": [
+      "vehicle.hit_object_off_carriageway"
+    ],
+    "vehicle.junction_location": [
+      "vehicle.junction_location"
+    ],
+    "vehicle.skidding_and_overturning": [
+      "vehicle.skidding_and_overturning"
+    ],
+    "vehicle.towing_and_articulation": [
+      "vehicle.towing_and_articulation"
+    ],
+    "vehicle.vehicle_direction_from": [
+      "vehicle.vehicle_direction_from"
+    ],
+    "vehicle.vehicle_direction_to": [
+      "vehicle.vehicle_direction_to"
+    ],
+    "vehicle.vehicle_leaving_carriageway": [
+      "vehicle.vehicle_leaving_carriageway"
+    ],
+    "vehicle.vehicle_left_hand_drive": [
+      "vehicle.vehicle_left_hand_drive"
+    ],
+    "vehicle.vehicle_location_restricted_lane": [
+      "vehicle.vehicle_location_restricted_lane"
+    ],
+    "vehicle.vehicle_location_restricted_lane_historic": [
+      "vehicle.vehicle_location_restricted_lane_historic"
+    ],
+    "vehicle.vehicle_manoeuvre": [
+      "vehicle.vehicle_manoeuvre"
+    ],
+    "vehicle.vehicle_manoeuvre_historic": [
+      "vehicle.vehicle_manoeuvre_historic"
+    ],
+    "vehicle.vehicle_type": [
+      "vehicle.vehicle_type"
+    ],
+    "collision.coordinates": [
+      "collision.latitude",
+      "collision.location_easting_osgr",
+      "collision.location_northing_osgr",
+      "collision.longitude"
+    ]
+  },
+  "lineage": {
+    "motorbike/turn": [
+      "vehicle.vehicle_manoeuvre",
+      "vehicle.vehicle_manoeuvre_historic",
+      "vehicle.vehicle_type"
+    ],
+    "speed_if_bicycle": [
+      "collision.speed_limit",
+      "vehicle.vehicle_type"
+    ],
+    "physical_crossing_map": [
+      "collision.date",
+      "collision.location_easting_osgr",
+      "collision.location_northing_osgr",
+      "collision.pedestrian_crossing",
+      "collision.pedestrian_crossing_physical_facilities_historic"
+    ]
+  },
+  "reference": {
+    "Архив, 35 + типы ТС": "archive_types",
+    "Архив, типы ТС + условия": "archive_scene",
+    "Архив, карта": "archive_map",
+    "Архив, шесть полей": "archive_six"
+  },
+  "keys": {
+    "Константа": "p00",
+    "Логит EDA": "p01",
+    "Логит L2, все": "p02",
+    "Дерево, все": "p03",
+    "Случайный лес, все": "p04",
+    "CatBoost, исходные 35": "p05",
+    "CatBoost, 35 + типы": "p06",
+    "CatBoost, типы + условия": "p07",
+    "CatBoost, все поля": "p08",
+    "CatBoost, без дубликатов": "p09",
+    "CatBoost, корреляция": "p10",
+    "CatBoost, SelectKBest MI": "p11",
+    "CatBoost, отбор L1": "p12",
+    "CatBoost, порог по шуму": "p13",
+    "CatBoost, маска Optuna": "p14",
+    "CatBoost + тюнинг": "p15",
+    "CatBoost + аномалии": "p16",
+    "Калибровка CatBoost": "p17",
+    "Смесь с моделью по типам": "p18",
+    "Ученик, исходные": "p19",
+    "Ученик, SHAP": "p20",
+    "Ученик, исходные + SHAP": "p21",
+    "Повтор исходного CatBoost": "p_repeat"
+  }
+}
